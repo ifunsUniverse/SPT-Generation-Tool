@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#74786e" stroke-opacity=".075" stroke-width=".65"/></pattern>
+    <pattern id="grain" width="23" height="19" patternUnits="userSpaceOnUse"><path d="M3 4h1m11 9h1M20 2h1M6 17h1" stroke="#a3a396" stroke-opacity=".09" stroke-width=".6"/></pattern>
+    <linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#202220"/><stop offset=".48" stop-color="#171917"/><stop offset="1" stop-color="#1d1f1c"/></linearGradient>
+  </defs>
+  <path fill="url(#metal)" d="M0 0h512v512H0z"/>
+  <path fill="url(#grid)" d="M0 0h512v512H0z"/>
+  <path fill="url(#grain)" d="M0 0h512v512H0z"/>
+  <g fill="none" stroke="#a5a89d" stroke-opacity=".065" stroke-width=".7">
+    <path d="M18 411l65-8m255-357 101 1M109 123l52-1m224 269 85-5M72 288l37 1m164-76 91-2"/>
+    <path d="M208 10l-4 58m57 361 2 47M458 133l-3 35"/>
+  </g>
+</svg>

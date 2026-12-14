@@ -1,0 +1,57 @@
+.titlebar-start { display: flex; align-items: center; height: 100%; min-width: 0; }
+.generator-menu-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 100%; flex-shrink: 0; border: 0; border-right: 1px solid #303c27; background: transparent; color: #b7c991; }
+body[data-view="workspace"] .generator-menu-toggle { display: flex; }
+body[data-view="workspace"] .titlebar-brand { padding-left: 17px; }
+.generator-menu-toggle:hover, .generator-menu-toggle[aria-expanded="true"] { background: #2b3a20; color: #d1e6a9; }
+.generator-menu-toggle .icon { width: 20px; height: 20px; }
+.generator-menu-backdrop { position: fixed; inset: 46px 0 0; border: 0; background: #03060294; z-index: 30; cursor: default; }
+.generator-drawer { position: fixed; inset: 46px auto 0 0; width: 285px; max-width: calc(100vw - 60px); display: flex; flex-direction: column; z-index: 40; background: linear-gradient(150deg, #1b2516, #121a10 70%); border-right: 1px solid #52663b; box-shadow: 20px 0 65px #0005; padding: 26px 18px 18px; }
+.drawer-heading { display: flex; align-items: center; justify-content: space-between; margin: 0 5px 27px; }
+.drawer-eyebrow { font: 8px var(--mono); letter-spacing: 1.3px; color: #8da773; }
+.drawer-heading h2 { margin: 8px 0 0; font-size: 23px; font-weight: 500; color: #e0e8d4; }
+.drawer-close { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 5px; border: 1px solid #3c4e2d; color: #a7be8c; background: transparent; font-size: 21px; }
+.drawer-close:hover { background: #354729; color: #d7e4c6; }
+.generator-links { display: flex; flex-direction: column; gap: 10px; }
+.generator-link.workspace-nav { width: 100%; margin: 0; padding: 14px 12px; display: flex; align-items: center; gap: 11px; border: 1px solid #34472a; border-radius: 7px; background: #1a2714; text-align: left; color: #a8bf8c; font-family: inherit; }
+.generator-link.workspace-nav:hover:not(:disabled), .generator-link.workspace-nav.active { background: #2d4120; border-color: #799555; color: #d1e7ad; }
+.generator-link-icon { display: grid; place-items: center; flex-shrink: 0; width: 33px; height: 33px; border: 1px solid #506a39; border-radius: 6px; background: #26381c; }
+.generator-link-icon .icon { width: 19px; height: 19px; }
+.generator-link-copy { display: flex; flex-direction: column; gap: 5px; }
+.generator-link-copy strong { font-size: 13px; font-weight: 500; color: #dce9c9; }
+.generator-link-copy small { font-size: 10px; line-height: 1.6; color: #91aa79; }
+.generator-count { margin-left: auto; padding-left: 3px; color: #93ad77; font: 10px var(--mono); }
+.drawer-tip { margin: 24px 6px 16px; padding-top: 18px; border-top: 1px solid #35482a; display: flex; gap: 8px; align-items: flex-start; color: #839c6c; }
+.drawer-tip .icon { width: 14px; height: 14px; margin-top: 2px; }
+.drawer-tip p { margin: 0; font-size: 10px; line-height: 1.9; }
+.drawer-bottom { margin-top: auto; }
+.drawer-home { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid #3c4f2e; border-radius: 6px; color: #b4c99b; background: #1d2b16; font-size: 11px; }
+.drawer-home > .icon { width: 15px; height: 15px; }
+.drawer-home > .icon:last-child { margin-left: auto; }
+.drawer-home:hover { background: #2c3e21; border-color: #718e50; }
+.drawer-status { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 20px; color: #7e9568; font: 8px var(--mono); letter-spacing: 1.2px; }
+.drawer-status .rail-indicator { height: 5px; width: 5px; box-shadow: none; }
+.generator-sections { display: flex; gap: 5px; margin: -3px 0 20px; padding-bottom: 12px; border-bottom: 1px solid #35432b; }
+.generator-sections button { display: flex; align-items: center; gap: 11px; padding: 10px 15px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #93a67f; font-size: 11px; }
+.generator-sections button[aria-selected="true"] { border-color: #536d3d; background: #293a1e; color: #cfe0b3; }
+.generator-sections button:hover { color: #d1e2b6; background: #26351d; }
+.generator-sections button span { font: 9px var(--mono); color: #8da66f; }
+.library-scope { color: #718b5c; font: 8px var(--mono); letter-spacing: 1.1px; margin: 16px 0 10px; }
+.new-buttons .new-button { width: 100%; padding: 10px 12px; font-size: 11px; }
+.workspace-heading h2:focus { outline: none; }
+.workspace-content { min-height: 430px; }
+.generator-intro { position: relative; padding: 8px 3px 7px; }
+.generator-intro .eyebrow { font-size: 8px; margin: 0 0 19px; }
+.generator-intro .intro-emblem { position: absolute; top: 10px; right: 0; display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #5c7540; border-radius: 10px; background: linear-gradient(140deg, #3a4b2b, #23341a); color: #c4d99f; }
+.intro-emblem .icon { height: 25px; width: 25px; }
+.generator-intro h2 { max-width: calc(100% - 65px); font-size: 29px; letter-spacing: -.7px; margin-bottom: 12px; }
+.generator-intro > p { color: #9fb58a; font-size: 12px; line-height: 1.9; max-width: 590px; margin: 0 0 23px; }
+.generator-start-button { width: auto; min-width: 205px; padding: 0 20px; }
+.generator-capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 29px 0 24px; }
+.generator-capability { border: 1px solid #3c512c; border-radius: 6px; background: #1c2a15; padding: 16px 14px; }
+.generator-capability > span { color: #859f68; font: 9px var(--mono); }
+.generator-capability h3 { font-size: 12px; font-weight: 500; color: #d0dfb8; margin: 9px 0 7px; }
+.generator-capability p { color: #91a87d; font-size: 10px; line-height: 1.8; margin: 0; }
+.generator-context { display: flex; flex-wrap: wrap; gap: 10px 25px; border-top: 1px solid #364a28; padding-top: 16px; color: #899f76; font-size: 10px; }
+.generator-context strong { color: #c6daaa; font-weight: 500; margin-right: 5px; }
+@media (max-width:1100px) { .generator-intro h2 { font-size: 26px; }.generator-capabilities { gap: 9px; }.generator-capability { padding: 13px 10px; }.generator-capability h3 { font-size: 11px; } }
+@media (prefers-reduced-motion: no-preference) { .generator-drawer:not([hidden]) { animation: drawer-enter .16s ease-out; } @keyframes drawer-enter { from { transform: translateX(-20px); opacity: .4; } to { transform: translateX(0); opacity: 1; } } }

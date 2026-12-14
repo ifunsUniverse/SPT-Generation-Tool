@@ -1,0 +1,58 @@
+const { _electron: electron } = require('playwright');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const fs = require('node:fs/promises');
+const { createHash, randomUUID } = require('node:crypto');
+const { contentFixture } = require('../tests/content-fixtures.cjs');
+const { createRaidPacks } = require('../electron/services/raid-packs.cjs');
+(async () => {
+  const f = await contentFixture(true);
+  const packs = createRaidPacks(path.join(f.modPath, 'content', 'raid-editor-packs'));
+  const keep = {schemaVersion:1, id:randomUUID(), name:'Keep this fixture', mapId:'factory4_day', points:[]};
+  const remove = {...keep, id:randomUUID(), name:'Delete this fixture', mapId:'bigmap'};
+  const a = await packs.save(keep), b = await packs.save(remove);
+  const publishedPath = path.join(f.modPath, 'content', 'raid-published', remove.mapId, remove.id + '.json');
+  await fs.mkdir(path.dirname(publishedPath), {recursive:true});
+  await fs.writeFile(publishedPath, JSON.stringify({schemaVersion:1, pack:remove,
+    revision:createHash('sha256').update(JSON.stringify(remove)).digest('hex')}));
+  const env = {...process.env, SPT_GEN_TEST_DATA:path.join(f.root,'settings'), SPT_GEN_TEST_HIDDEN:'1'};
+  delete env.ELECTRON_RUN_AS_NODE;
+  const app = await electron.launch({args:['.'],cwd:path.resolve(__dirname,'..'),env});
+  const errors = [];
+  try {
+    const win = await app.firstWindow();
+    win.setDefaultTimeout(8000);
+    win.on('pageerror', err => errors.push(err.message));
+    await win.waitForFunction(() => document.body?.dataset.ready === 'true', null, {timeout:12000});
+    await win.locator('#open-workspace').click();
+    await win.locator('[data-home-kind="raid"]').click();
+    const target = win.locator('.raid-landing-pack-list .raid-landing-row').filter({hasText:'Delete this fixture'});
+    await target.waitFor({timeout:16000});
+    const box = await target.boundingBox();
+    assert.equal(await target.getAttribute('aria-disabled'), 'true');
+    const menuItem = win.getByRole('menuitem', {name:'Delete pack…'});
+    const close = async () => { await win.keyboard.press('Escape'); await menuItem.waitFor({state:'hidden'}); };
+    await target.focus();
+    await win.keyboard.press('Shift+F10');
+    await menuItem.waitFor();
+    await close();
+    const rightClick = () => win.mouse.click(box.x + 20, box.y + 10, {button:'right'});
+    await rightClick();
+    await menuItem.click();
+    const dialog = win.getByRole('dialog', {name:'Delete Delete this fixture?'});
+    await dialog.getByRole('button', {name:'Cancel'}).click();
+    await fs.access(b.path);
+    await fs.access(publishedPath);
+    await rightClick();
+    await menuItem.click();
+    await dialog.getByRole('button', {name:'Delete pack',exact:true}).click();
+    await target.waitFor({state:'detached'});
+    assert.equal(await win.locator('.raid-landing-pack-count').textContent(),'1');
+    await assert.rejects(fs.access(b.path), {code:'ENOENT'});
+    await assert.rejects(fs.access(publishedPath), {code:'ENOENT'});
+    await fs.access(a.path);
+    assert.equal((await win.evaluate(() => window.spt.raidStatus())).state,'closed');
+    assert.deepEqual(errors, []);
+    console.log('PASS: right-click and keyboard menu, Cancel, delete and refresh, neighboring pack unchanged, Unity never opened.');
+  } finally { await app.evaluate(({app}) => app.exit(0)).catch(()=>{}); await app.close().catch(()=>{}); }
+})().catch(e=>{console.error(e);process.exitCode=1});

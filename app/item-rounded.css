@@ -1,0 +1,44 @@
+/* Approved Item Workshop shell. Inventory cells and item logic are unchanged. */
+body[data-item-shell=true][data-view=workspace]{background:#101617;color:#eaeeeb}
+body[data-item-shell=true][data-view=workspace] .titlebar{height:68px;background:#151b1c;border-color:#2b3836}
+body[data-item-shell=true][data-view=workspace] .titlebar-start{padding-left:4%}
+body[data-item-shell=true][data-view=workspace] .shell{flex-direction:column;height:calc(100vh - 68px)}
+body[data-item-shell=true][data-view=workspace] .workshop-shell-nav{width:auto;flex-direction:row;align-items:center;padding:12px 4% 0;gap:7px;background:transparent;border:0;overflow-x:auto}
+body[data-item-shell=true] .trader-shell-label{display:none}
+body[data-item-shell=true] .workshop-shell-nav button{width:auto;white-space:nowrap;padding:7px 13px;border-radius:999px!important}
+body[data-item-shell=true] .workshop-shell-nav .trader-shell-back{margin:0 4px 0 0}
+body[data-item-shell=true][data-view=workspace] main{height:auto;flex:1;min-height:0}
+body[data-item-shell=true][data-view=workspace] .generation-workspace{padding:14px 4% 10px}
+body[data-item-shell=true][data-view=workspace] .statusbar{min-height:34px;padding:6px 4%;background:#151b1c;border-color:#2b3836}
+body[data-item-shell=true][data-view=workspace] .item-stash-browser,body[data-item-shell=true][data-view=workspace] .item-clone-editor{padding:0;background:none;border:0;box-shadow:none}
+body[data-item-shell=true][data-view=workspace] :is(.item-stash-heading,.item-clone-toolbar){border:1px solid #546a5d;border-radius:22px;background:linear-gradient(90deg,#101916 0%,#101916ca 39%,#1019161a 86%),url('assets/backdrops/items.png') 70% 44%/cover;color:#eaeeeb}
+body[data-item-shell=true][data-view=workspace] .item-stash-browser .item-stash-heading{padding:16px 22px;min-height:111px;margin:0 0 10px}
+body[data-item-shell=true][data-view=workspace] .item-stash-browser .item-stash-heading h2{font:700 35px/1.1 'Segoe UI',sans-serif;color:#f0f3ed;letter-spacing:-.04em;text-transform:none}
+body[data-item-shell=true] :is(.stash-toolbar button,.stash-server-status>summary,.item-catalog-tabs button,.stash-category,.stash-browse-all,.item-clone-toolbar button,.item-editor-tabs button,.item-clone-editor .secondary-button,.item-clone-editor .primary-button,.item-editor-server>summary){border-radius:999px!important}
+body[data-item-shell=true][data-view=workspace] .item-catalog-tabs{border:1px solid #40534a;border-radius:999px;background:#19231f;padding:3px;gap:3px}
+body[data-item-shell=true][data-view=workspace] .item-catalog-tabs button[aria-pressed=false]{background:transparent;border-color:transparent}
+body[data-item-shell=true][data-view=workspace] .item-catalog-tabs button[aria-pressed=true]{background:#304735;border-color:#60775f;color:#e0efce}
+body[data-item-shell=true][data-view=workspace] .stash-browser-controls>.workspace-input{border-radius:999px;min-height:37px;width:min(310px,100%);background:#151e1b;border-color:#43564d;color:#e8efea;font-size:13px}
+body[data-item-shell=true][data-view=workspace] .stash-category{min-height:29px}
+body[data-item-shell=true][data-view=workspace] .stash-viewport{border-radius:15px;overflow:auto}
+body[data-item-shell=true][data-view=workspace] .item-clone-toolbar{padding:12px 19px}
+body[data-item-shell=true][data-view=workspace] .item-editor-tabs{border:1px solid #40534a;border-radius:999px;background:#19231f;gap:4px;padding:4px}
+body[data-item-shell=true][data-view=workspace] .item-editor-tabs .npc-tab[aria-selected=false]{background:transparent;border-color:transparent}
+body[data-item-shell=true][data-view=workspace] .item-clone-editor :is(.item-clone-identity,.item-clone-properties,.appearance-model,.appearance-workflow,.economy-section,.loot-workshop,.loot-intro,.loot-controls){border-radius:17px;background:#1a2422;border-color:#394b43}
+body[data-item-shell=true][data-view=workspace] .item-clone-editor .workspace-input{border-radius:10px;background:#121c19;border-color:#455b50}
+body[data-item-shell=true][data-view=workspace] .item-clone-editor #save-generation{background:#ccdfb0;border-color:#ccdfb0;color:#1b2917}
+
+/* Existing Figma overrides have higher specificity in the source app. */
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] {background:#101617!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .titlebar {height:68px!important;background:#151b1c!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .shell {height:calc(100vh - 68px)!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .workshop-shell-nav {width:100%!important;flex-direction:row!important;min-height:47px;padding:8px 4% 0!important;background:transparent!important;border:0!important;justify-content:flex-start!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .workshop-shell-nav button {width:auto!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .generation-workspace {padding:12px 4% 9px!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] :is(.item-stash-browser,.item-clone-editor){padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .item-stash-heading h2 {font:700 35px/1.1 'Segoe UI',sans-serif!important;letter-spacing:-.04em!important;color:#f0f3ed!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .stash-browser-controls>.workspace-input {border-radius:999px!important;min-height:37px!important;width:min(310px,100%)!important}
+body[data-view="workspace"][data-item-shell="true"][data-workshop-shell="items"] .item-clone-toolbar {background:linear-gradient(90deg,#101916 0%,#101916ca 39%,#10191630 86%),url('assets/backdrops/items.png') 70% 44%/cover!important}
+
+body[data-item-shell="true"] .item-workshop-eyebrow{display:block;font:10px Consolas,monospace;color:#c5d8b7;letter-spacing:.14em;margin:0 0 6px}
+body[data-item-shell="true"] .item-workshop-description{margin:5px 0 0;font:13px/1.35 "Segoe UI",sans-serif;color:#bacbc0}

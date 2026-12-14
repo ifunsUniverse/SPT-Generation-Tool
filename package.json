@@ -1,0 +1,92 @@
+{
+  "name": "spt-generation-tool",
+  "version": "0.4.6-beta.1",
+  "description": "A desktop workspace for creating content for Single Player Tarkov.",
+  "author": "SPT Generation Tool",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:ui": "node scripts/smoke.cjs",
+    "test:redesign": "node scripts/redesign-smoke.cjs",
+    "test:workspace": "node scripts/workspace-smoke.cjs",
+    "test:story-ui": "node scripts/story-workspace-smoke.cjs",
+    "test:raid-ui": "node scripts/raid-workspace-smoke.cjs",
+    "test:raid-launcher-live": "node scripts/raid-launcher-live-smoke.cjs",
+    "test:raid-qol-live": "node scripts/raid-qol-live-smoke.cjs",
+    "test:server": "node scripts/weapon-data-smoke.cjs && dotnet run --project server-tests -c Release",
+    "test:server-live": "node scripts/server-smoke.cjs",
+    "build:client": "node scripts/build-client.cjs",
+    "build:server": "node scripts/build-server.cjs",
+    "build": "npm run build:preview && npm run build:client && npm run build:server && node scripts/create-icon.cjs && electron-builder --win portable --x64",
+    "build:unpacked": "npm run build:preview && npm run build:client && npm run build:server && node scripts/create-icon.cjs && electron-builder --win --x64 --dir",
+    "build:v1": "node scripts/build-v1-rc.cjs",
+    "test:v1": "node scripts/v1-public-smoke.cjs",
+    "build:preview": "node scripts/build-preview.cjs",
+    "test:animation-data": "python -m unittest discover -s tests -p \"animation_*_test.py\"",
+    "test:raid-extraction": "python -m unittest discover -s tests -p \"raid_*_test.py\"",
+    "test:weapons": "node scripts/weapon-data-smoke.cjs",
+    "test:editing": "node scripts/editor-history-smoke.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.58.0",
+    "three": "^0.187.0"
+  },
+  "build": {
+    "appId": "com.sptgeneration.tool",
+    "productName": "SPT Generation Tool",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "app/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server-dist",
+        "to": "server-mod",
+        "filter": [
+          "*.dll",
+          "*.json",
+          "*.txt"
+        ]
+      },
+      {
+        "from": "model-reader-dist/model-reader",
+        "to": "model-reader",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "raid-viewer-unity/Build",
+        "to": "raid-viewer",
+        "filter": [
+          "SPT-Raid-Viewer.exe",
+          "SPT-Raid-Viewer_Data/**/*",
+          "UnityPlayer.dll",
+          "MonoBleedingEdge/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": true
+    },
+    "portable": {
+      "artifactName": "SPT-Generation-Tool-${version}.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

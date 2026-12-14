@@ -1,0 +1,73 @@
+﻿(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.itemPropertyLanguage=api;})(typeof window!=='undefined'?window:globalThis,()=>{
+ const entries={};
+ const add=(group,key,label,help,advanced=false)=>entries[key]={group,label,help,advanced};
+ const rows=[
+ ['Basics','Weight','Weight (kg)','How heavy one item is. Lower values make it lighter.'],
+ ['Inventory','Width','Inventory width (squares)','How many inventory squares the item takes from left to right.'],
+ ['Inventory','Height','Inventory height (squares)','How many inventory squares the item takes from top to bottom.'],
+ ['Inventory','StackMaxSize','Maximum stack size','How many of this item can share one inventory slot.'],
+ ['Basics','BackgroundColor','Inventory background color','The color behind the item’s picture in the inventory.'],
+ ['Basics','ExaminedByDefault','Already identified','Yes means the player does not need to examine this item first.'],
+ ['Basics','ExamineTime','Time to examine','How long the item’s examination takes.'],
+ ['Basics','ExamineExperience','XP for examining','Experience awarded for identifying this item.'],
+ ['Basics','LootExperience','XP for looting','Experience value associated with looting this item.'],
+ ['Trading','CanSellOnRagfair','Can sell on the flea market','Allows this item to be listed on the flea market, subject to the server’s other rules.'],
+ ['Trading','CanRequireOnRagfair','Can request in flea barters','Allows this item to be requested as payment in flea-market barter offers.'],
+ ['Trading','RagFairCommissionModifier','Flea-market fee multiplier','Adjusts this item’s flea-market fee. 1 keeps the normal multiplier.'],
+ ['Trading','InsuranceDisabled','Insurance turned off','Yes prevents insurance for this item.'],
+ ['Trading','IsAlwaysAvailableForInsurance','Always eligible for insurance','Makes the item eligible for insurance under this template’s rules.'],
+ ['Trading','IsUnbuyable','Buying blocked','Yes marks the item as unavailable for purchase.'],
+ ['Trading','IsUnsaleable','Selling blocked','Yes marks the item as unavailable for sale.'],
+ ['Inventory','CanPutIntoDuringTheRaid','Can put items inside during a raid','Allows the player to add items to this container during a raid.'],
+ ['Inventory','IsUndiscardable','Dropping blocked','Yes prevents the player from discarding this item.'],
+ ['Inventory','DiscardingBlock','Discarding restriction','Controls the item’s built-in discarding restriction. Other server rules can still apply.'],
+ ['Inventory','DiscardLimit','Discard allowance','The template’s discard limit. -1 means no limit is set by this field.'],
+ ['Inventory','ExtraSizeLeft','Extra width to the left (squares)','Extra inventory space this part can add to the left of an assembled item.'],
+ ['Inventory','ExtraSizeRight','Extra width to the right (squares)','Extra inventory space this part can add to the right of an assembled item.'],
+ ['Inventory','ExtraSizeUp','Extra height above (squares)','Extra inventory space this part can add above an assembled item.'],
+ ['Inventory','ExtraSizeDown','Extra height below (squares)','Extra inventory space this part can add below an assembled item.'],
+ ['Inventory','ExtraSizeForceAdd','Force extra inventory space','An internal rule for adding a part’s extra inventory size.',true],
+ ['Medical','MaxHpResource','Healing capacity (HP)','Total healing points stored in the medical item. A larger value gives it more healing capacity.'],
+ ['Medical','hpResourceRate','Advanced healing rate','Internal medical-use tuning. To make a medkit last longer, change Healing capacity instead.',true],
+ ['Medical','medUseTime','Time to use medicine','How long using this medical item takes.'],
+ ['Medical','MaxResource','Maximum uses or resource','The maximum resource stored by this item. What the resource represents depends on the item.'],
+ ['Medical','Resource','Starting resource','The item’s resource value. What it measures depends on the source item.'],
+ ['Condition','Durability','Durability','The template’s durability value. Its role depends on the kind of item.'],
+ ['Condition','MaxDurability','Maximum durability','The item’s maximum durability value.'],
+ ['Condition','RepairCost','Repair cost setting','The item’s repair-cost setting. The final price can also depend on the repair method.'],
+ ['Condition','RepairSpeed','Repair speed setting','The repair-speed value stored by this item template.',true],
+ ['Condition','DurabilityBurnModificator','Wear multiplier','Adjusts the durability-wear multiplier. 1 keeps the normal multiplier.'],
+ ['Weapon handling','Ergonomics','Weapon handling (ergonomics)','The item’s handling value or attachment bonus. Negative attachment values reduce the weapon’s ergonomics.'],
+ ['Weapon handling','Recoil','Recoil adjustment','The item’s recoil adjustment. The result depends on the weapon and its other parts.'],
+ ['Weapon handling','RecoilForceUp','Upward recoil strength','The weapon’s vertical recoil setting.'],
+ ['Weapon handling','RecoilForceBack','Backward recoil strength','The weapon’s backward recoil setting.'],
+ ['Weapon handling','RecoilAngle','Recoil angle','The angle setting used by the weapon’s recoil system.',true],
+ ['Weapon handling','Accuracy','Accuracy adjustment','The accuracy adjustment stored by this item. Its effect depends on the weapon and other parts.'],
+ ['Weapon handling','EffectiveDistance','Effective range setting','The template’s effective-distance value. 0 does not necessarily mean the weapon has no usable range.',true],
+ ['Weapon handling','Loudness','Weapon noise adjustment','The noise adjustment stored by this weapon or attachment.'],
+ ['Weapon handling','CoolFactor','Cooling adjustment','An internal weapon-cooling multiplier. Keep the source value unless you are tuning weapon heat.',true],
+ ['Weapon handling','HeatFactor','Heat adjustment','An internal weapon-heat multiplier. Keep the source value unless you are tuning weapon heat.',true],
+ ['Weapon handling','DeviationCurve','Advanced accuracy curve','An internal accuracy-tuning value. Its exact behavior is not explained here; keep the original for normal edits.',true],
+ ['Weapon handling','DeviationMax','Advanced accuracy limit','An internal accuracy-tuning limit. Its exact behavior is not explained here; keep the original for normal edits.',true],
+ ['Weapon handling','DoubleActionAccuracyPenaltyMult','Double-action accuracy multiplier','The accuracy-penalty multiplier for double-action firing. 1 keeps the normal multiplier.',true],
+ ['Protection','armorClass','Armor protection class','The item’s armor-class value. Protection also depends on coverage, material, and the source item’s armor setup.'],
+ ['Protection','ArmorMaterial','Armor material','The material used by the armor’s protection and repair rules.'],
+ ['Protection','BluntThroughput','Damage passing through armor','The template’s setting for blunt damage passing through armor.'],
+ ['Protection','speedPenaltyPercent','Movement speed adjustment (%)','The movement-speed adjustment from wearing this item. Negative values reduce movement speed.'],
+ ['Protection','weaponErgonomicPenalty','Weapon handling penalty','The handling penalty applied while wearing this equipment.'],
+ ['Protection','mousePenalty','Turning penalty','The turning-sensitivity adjustment from wearing this equipment.'],
+ ['Protection','BlocksArmorVest','Prevents wearing body armor','Yes means this item blocks a separate body-armor vest.'],
+ ['Technical','DropSoundType','Sound when dropped','The internal sound category used when this item is dropped.',true],
+ ['Technical','ItemSound','Inventory handling sound','The internal sound identifier used when handling the item.',true],
+ ['Technical','RarityPvE','Item rarity category','The rarity category stored in the item template. Changing it alone does not guarantee more or fewer spawns.',true],
+ ['Technical','Name','Original item name','The name stored in the source template.',true],
+ ['Technical','ShortName','Original short name','The short name stored in the source template.',true],
+ ['Technical','Description','Original description','The description stored in the source template.',true]
+ ];
+ rows.forEach(row=>add(...row));
+ const split=key=>key.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replace(/_/g,' ').replace(/^./,s=>s.toUpperCase());
+ function describe(key){return entries[key]||{group:'Advanced',label:split(key),help:'An internal game setting without a verified plain-English explanation yet. Keep the original value if you are unsure.',advanced:true};}
+ function display(key,value){if(typeof value==='boolean')return value?'Yes':'No';if(key==='DiscardLimit'&&value===-1)return'No limit (-1)';if(value===null||value===undefined||value==='')return'Not set';if(value==='None')return'None';return String(value);}
+ function matches(key,query){const info=describe(key);return (key+' '+info.label+' '+info.help+' '+info.group).toLowerCase().includes(query.trim().toLowerCase());}
+ return{describe,display,matches};
+});

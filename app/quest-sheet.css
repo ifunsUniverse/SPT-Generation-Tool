@@ -1,0 +1,103 @@
+/* Scoped to Trader Gen → Quests → + New Quest. */
+body[data-workshop-shell="traders"] .generation-editor:has(.quest-sheet-form){
+  padding:0!important;border:0!important;background:none!important;overflow:hidden!important
+}
+body[data-workshop-shell="traders"] .generation-workspace:has(.quest-sheet-form)>.companion-banner[data-state="ready"]{display:none}
+body[data-workshop-shell="traders"] .quest-sheet-form{
+  color:#ebefeb;font:15px/1.45 'Segoe UI',sans-serif;display:flex;flex-direction:column;gap:14px;min-height:0;height:100%;
+}
+.quest-sheet-form .q-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px}
+.quest-sheet-form .q-top-left{display:flex;align-items:center;gap:14px;min-width:0}
+.quest-sheet-form .q-crumb{color:#b9c9c0;white-space:nowrap;font-size:12px}
+.quest-sheet-form .q-hero{
+ display:flex;justify-content:space-between;align-items:center;gap:24px;flex:none;min-height:148px;padding:21px 28px;
+ border:1px solid #526957;border-radius:23px;
+ background:linear-gradient(90deg,#111c17 0%,#101b17ed 36%,#111b17a0 69%,#10171552 100%),url('assets/backdrops/trader-handoff.png') 65% 43%/cover
+}
+.quest-sheet-form .q-eyebrow{margin:0 0 6px;color:#caddad;font:600 11px/1.4 Consolas,monospace;letter-spacing:.15em}
+.quest-sheet-form .q-hero h2{margin:0;color:#f1f4ef;font:700 clamp(30px,3.25vw,53px)/1.02 'Segoe UI',sans-serif;letter-spacing:-.052em;text-transform:none}
+.quest-sheet-form .q-hero p:not(.q-eyebrow){margin:8px 0 0;color:#d0dbd3;font-size:15px}
+.quest-sheet-form .q-owner{display:flex;align-items:center;gap:12px;min-width:205px;padding:10px 15px 10px 10px;border:1px solid #748575;border-radius:15px;background:#15211de8;box-shadow:0 4px 24px #0004}
+.quest-sheet-form .q-owner img{width:47px;height:47px;object-fit:contain;background:#23342d;border-radius:9px}
+.quest-sheet-form .q-owner b,.quest-sheet-form .q-owner small{display:block}
+.quest-sheet-form .q-owner small{margin-bottom:3px;color:#becfc3;font:10px Consolas,monospace;letter-spacing:.09em}
+.quest-sheet-form .q-body{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(248px,.88fr);gap:14px;flex:1;min-height:0;overflow:auto;align-items:start}
+.quest-sheet-form .quest-step-content{min-width:0}
+body[data-view="workspace"] .quest-sheet-form .quest-step-panel>.editor-section{
+ display:block;margin:0;min-width:0;padding:24px 27px 25px;border:1px solid #3a5148;border-radius:19px;background:#1a2622
+}
+body[data-view="workspace"] .quest-sheet-form .quest-step-panel>.editor-section h3{font:650 27px/1.1 'Segoe UI',sans-serif;letter-spacing:-.035em;color:#f0f5ef;margin:0 0 7px;text-transform:none}
+.quest-sheet-form .editor-section :is(.editor-hint,label,.permanent-id){color:#c0d1c5}
+.quest-sheet-form .editor-section .editor-field{margin:13px 0}
+.quest-sheet-form .editor-section input:not([type=checkbox]),.quest-sheet-form .editor-section textarea,.quest-sheet-form .editor-section select{color:#f1f6ef!important;background:#111c18!important;border:1px solid #4d6458!important;border-radius:11px!important;padding:9px 12px!important}
+.quest-sheet-form .editor-section textarea{min-height:133px;resize:vertical}
+.quest-sheet-form .editor-section .permanent-id{font-size:10px;opacity:.72;margin:18px 0 0}
+.quest-sheet-form .editor-section .collection-row{border:1px solid #435a4e;border-radius:13px;background:#1e2d26;padding:7px 12px}
+.quest-sheet-form .q-summary{box-sizing:border-box;border:1px solid #3a5148;border-radius:19px;background:#192520;padding:23px 24px;min-width:0}
+.quest-sheet-form .q-summary h3{margin:0;color:#f2f5ef;font:650 25px/1.1 'Segoe UI',sans-serif;letter-spacing:-.036em;text-transform:none}
+body[data-view="workspace"] .quest-sheet-form .editor-save-bar{
+ position:static!important;bottom:auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 13px;flex:none;margin:0;padding:10px 12px 10px 17px;
+ border:1px solid #496155;border-radius:16px;background:#192720
+}
+.quest-sheet-form .editor-save-bar .editor-hint{color:#b9cbc0;font-size:12px;margin:0}
+.quest-sheet-form .editor-save-bar .editor-error{grid-column:1/-1}
+.quest-sheet-form .q-actions{display:flex;align-items:center;gap:7px}
+body[data-view="workspace"] .quest-sheet-form :is(.q-top button,.editor-section .secondary-button,.q-actions button){
+ border-radius:999px!important;min-height:35px;padding:6px 13px;font:600 13px 'Segoe UI',sans-serif;letter-spacing:0;text-transform:none;box-shadow:none
+}
+.quest-sheet-form .q-top button,.quest-sheet-form .q-actions .secondary-button{border-color:#50695a;background:#213229;color:#e6eee4}
+body[data-view="workspace"] .quest-sheet-form .q-actions .primary-button{background:#ccdfb0;color:#1b2a1d;border:1px solid #ccdfb0}
+.quest-sheet-form :is(button,input,textarea,select):focus-visible{outline:2px solid #dbebbc!important;outline-offset:2px}
+@media(max-width:1050px){
+ .quest-sheet-form .q-crumb{display:none}
+}
+@media(max-height:780px) {
+ .quest-sheet-form .q-hero{min-height:104px;padding:14px 23px}
+ .quest-sheet-form .q-hero h2{font-size:34px}
+}
+
+/* One-page layout with section shortcuts and a fixed action bar. */
+body[data-workshop-shell="traders"] .quest-sheet-form{gap:12px}
+.quest-sheet-form .q-hero{min-height:114px;padding:16px 24px}
+.quest-sheet-form .q-hero h2{font-size:clamp(32px,3vw,47px)}
+.quest-sheet-form .q-hero p:not(.q-eyebrow){margin-top:6px}
+.quest-sheet-form .q-body{grid-template-columns:minmax(195px,.7fr) minmax(0,4fr);gap:14px;padding:0 4px 8px 0;scrollbar-gutter:stable}
+.quest-sheet-form .q-summary{position:sticky;top:0;padding:18px 15px;border-color:#43554a;background:#18241f}
+.quest-sheet-form .q-summary .q-eyebrow{margin:18px 0 4px;font-size:10px}
+.quest-sheet-form .q-summary h3{font-size:22px;margin:0 0 16px;overflow-wrap:anywhere}
+.quest-sheet-form .q-pill{display:inline-flex;align-items:center;padding:4px 9px;color:#e0e9ca;background:#303e2b;border:1px solid #57654a;border-radius:100px;font-size:11px}
+.quest-sheet-form .q-pill:before{content:'';width:6px;height:6px;margin-right:6px;border-radius:50%;background:#bed099}
+.quest-sheet-form .q-jump{display:grid;gap:6px}
+.quest-sheet-form .q-jump-link{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:7px;color:#e0e9e3;background:#202e27;padding:9px 8px;border:1px solid #3b5042;text-decoration:none;border-radius:10px;font-size:13px}
+.quest-sheet-form .q-jump-link:hover,.quest-sheet-form .q-jump-link:focus-visible{background:#344838;border-color:#82936e;outline:none}
+.quest-sheet-form .q-jump-num,.quest-sheet-form .q-jump-count{color:#d1dcb7;font:11px Consolas,monospace}
+.quest-sheet-form .q-note{border-top:1px solid #394d41;margin-top:18px;padding-top:14px;font-size:12px;color:#b7c8bc}
+.quest-sheet-form .q-note b{color:#e0e9e0}.quest-sheet-form .q-note p{margin:4px 0 0}
+.quest-sheet-form .q-sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:stretch;min-width:0}
+.quest-sheet-form .quest-step-panel{display:flex;min-width:0;scroll-margin:9px}
+body[data-view="workspace"] .quest-sheet-form .quest-step-panel>.editor-section{width:100%;padding:17px 19px;border-color:#43594b;background:#1a2622}
+.quest-sheet-form .q-card-head{display:flex;gap:11px;align-items:center;margin:0 0 13px;padding-bottom:10px;border-bottom:1px solid #3a4d42}
+body[data-view="workspace"] .quest-sheet-form .q-card-head h3{margin:0;font-size:21px;letter-spacing:-.025em}
+.quest-sheet-form .q-card-head h3:focus-visible{outline:1px solid #ccdba9;outline-offset:3px}
+.quest-sheet-form .q-card-sub{font-size:12px;margin:3px 0 0;color:#b5c7ba}
+.quest-sheet-form .q-marker{display:grid;place-items:center;width:33px;height:33px;background:#303e2e;color:#dfe9c7;border:1px solid #586f51;border-radius:11px;font:12px Consolas,monospace}
+.quest-sheet-form .editor-section .editor-field{margin:8px 0}
+.quest-sheet-form .editor-section :is(input:not([type=checkbox]),select){min-height:33px}
+.quest-sheet-form .editor-section textarea{min-height:58px;resize:vertical}
+.quest-sheet-form .editor-section>.permanent-id{margin:7px 0}
+.quest-sheet-form .q-empty{margin:11px 0 13px;padding:12px;border:1px dashed #4b6150;border-radius:10px;color:#c7d4c7;font-size:13px;background:#18231e}
+.quest-sheet-form .q-empty[hidden]{display:none}
+.quest-sheet-form .editor-section .field-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.quest-sheet-form .editor-section .collection-row{min-width:0}
+@media(max-width:1100px){.quest-sheet-form .q-body{grid-template-columns:180px minmax(0,1fr)}.quest-sheet-form .q-sheet-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.quest-sheet-form .q-body{grid-template-columns:1fr}.quest-sheet-form .q-summary{position:static}.quest-sheet-form .q-note{display:none}.quest-sheet-form .q-jump{grid-template-columns:1fr 1fr}}
+
+.quest-sheet-form .q-pill[data-dirty="true"]{background:#473d2c;border-color:#816b46;color:#f2dbab}
+.quest-sheet-form .q-owner b{overflow-wrap:anywhere}
+.quest-sheet-form .editor-section .editor-field input{min-width:0}
+@media(max-width:630px){
+ .quest-sheet-form .q-hero{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .quest-sheet-form .q-owner{min-width:0}
+ body[data-view="workspace"] .quest-sheet-form .editor-save-bar{grid-template-columns:1fr}
+ .quest-sheet-form .q-actions{justify-content:end}
+}

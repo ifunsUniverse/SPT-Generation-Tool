@@ -1,0 +1,89 @@
+/* Character roster only. The source selection and editing workflows keep their own layouts. */
+body[data-view="workspace"][data-workshop-shell="bots"]:has(.npc-directory) {
+  --roster-line:#43574d;--roster-panel:#1b2623;--roster-light:#deebe1;--roster-muted:#b5c6b9;
+}
+body[data-view="workspace"][data-workshop-shell="bots"]:has(.npc-directory) main {flex:1;min-height:0;}
+body[data-view="workspace"][data-workshop-shell="bots"] .generation-workspace:has(.npc-directory) {padding:12px clamp(16px,3vw,46px) 9px;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory {
+  display:flex;gap:12px;padding:0 2px 12px;border:0;box-shadow:none;background:none;min-height:100%;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-heading {
+  flex:none;align-items:center;gap:18px;min-height:128px;padding:20px clamp(18px,3vw,30px);
+  border:1px solid var(--roster-line);border-radius:22px;
+  background:linear-gradient(90deg,#111b17 0%,#111b17eb 36%,#111b17a0 72%,#111b175c 100%),url('assets/backdrops/characters.png') 70% 44%/cover;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .eyebrow {color:#c6dcb4;letter-spacing:.12em;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory h2 {font-size:clamp(28px,3vw,42px);letter-spacing:-.035em;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-heading p {color:var(--roster-muted);}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-create {
+  margin-left:auto;padding:10px 19px;min-height:40px;white-space:nowrap;border:1px solid #d4e9b6;
+  border-radius:999px!important;background:#cedfb1;color:#192718;font:700 13px/1.2 'Segoe UI',sans-serif;cursor:pointer;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-create:hover {background:#e4f0d0;}
+.npc-directory-toolbar {
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0;
+  padding:5px 8px;border:1px solid var(--roster-line);border-radius:16px;background:var(--roster-panel);
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-toolbar .generator-sections {
+  margin:0;min-width:0;display:flex;flex-wrap:wrap;gap:4px;background:#141d19;border:1px solid #405448;border-radius:999px;padding:3px;
+}
+.npc-directory-toolbar .generator-sections button {border-radius:999px!important;min-height:32px;}
+.npc-directory-toolbar .generator-sections button[aria-selected="true"] {background:#304735;color:#e6f2da;border-color:#56745b;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-toolbar .npc-gallery-search {
+  margin:0 0 0 auto;width:min(310px,100%);min-height:36px;border-radius:999px!important;
+  border-color:var(--roster-line);background:#141d19;color:var(--roster-light);font:13px 'Segoe UI',sans-serif;
+}
+.npc-directory-toolbar .npc-directory-tools summary {border-radius:999px;padding:8px 12px;line-height:1.4;}
+.npc-directory-toolbar .npc-directory-tools-panel {border-radius:13px;}
+.npc-directory-toolbar :is(button, input, summary):focus-visible,.npc-directory-create:focus-visible {outline:2px solid #dae9bd;outline-offset:2px;}
+.npc-roster-heading {display:flex;align-items:center;justify-content:space-between;padding:3px 2px 0;}
+.npc-roster-heading h3 {margin:0;color:var(--roster-light);font:700 20px/1.2 'Segoe UI',sans-serif;letter-spacing:-.025em;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-grid {
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:13px;padding:0;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-card {
+  border-radius:17px!important;background:var(--roster-panel);border-color:var(--roster-line);padding:8px 8px 15px;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-art {
+  height:clamp(162px,25vh,268px);border-radius:12px;margin-bottom:10px;
+  background:radial-gradient(ellipse at 50% 65%,#324137 0%,#192821 72%);
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-delete {
+  border-radius:999px!important;width:31px;height:31px;bottom:12px;background:#1b2822;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-card-wrap :is(.npc-gallery-name,.npc-gallery-detail) {padding-right:38px;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory > .editor-hint {
+  margin:0;border:1px dashed var(--roster-line);border-radius:14px;padding:21px;color:var(--roster-muted);
+}
+.npc-directory-footer {margin:auto 0 0;padding:6px 2px 0;}
+@media(max-width:700px) {
+  body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory .npc-gallery-heading {flex-wrap:wrap;min-height:0;}
+  body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-create {margin-left:0;}
+  body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory-toolbar .npc-gallery-search {margin-left:0;flex:auto;width:min(225px,100%);}
+  .npc-directory-toolbar .npc-directory-tools-panel {left:auto;right:0;max-width:80vw;}
+}
+
+/* Match the shared top navigation throughout Character Workshop. */
+body[data-view="workspace"][data-workshop-shell="bots"] .shell {flex-direction:column;}
+body[data-view="workspace"][data-workshop-shell="bots"] .workshop-shell-nav {
+  width:100%;min-width:0;flex-direction:row;align-items:center;gap:7px;
+  padding:9px clamp(16px,3vw,46px) 0;background:transparent;border:0;overflow-x:auto;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .workshop-shell-nav .trader-shell-label {display:none;}
+body[data-view="workspace"][data-workshop-shell="bots"] .workshop-shell-nav button {
+  flex:none;width:auto;white-space:nowrap;border-radius:999px!important;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .workshop-shell-nav .trader-shell-back {margin:0 4px 0 0;}
+body[data-view="workspace"][data-workshop-shell="bots"] main {height:auto;flex:1;min-height:0;}
+body[data-view="workspace"][data-workshop-shell="bots"]:has(.npc-directory) {background:#101617;}
+body[data-view="workspace"][data-workshop-shell="bots"]:has(.npc-directory) :is(.titlebar,.statusbar) {background:#151b1c;border-color:#2b3836;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-directory > .editor-hint {background:#19231f;}
+
+/* Reserve space for Save when the top navigation reduces the editor's height. */
+body[data-view="workspace"][data-workshop-shell="bots"] .generation-workspace[data-bot-page="identity"] .npc-editor:not(:has(.is-equipment)) {
+  height:100%;min-height:0;
+}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-editor:not(:has(.is-equipment)) > :is(.npc-editor-heading,.npc-tabs,.npc-save-footer) {flex:none;}
+body[data-view="workspace"][data-workshop-shell="bots"] .npc-editor > .npc-editor-body:not(.is-equipment) {
+  flex:1 1 auto;min-height:0;overflow:auto;scrollbar-gutter:stable;padding:1px 3px 1px 1px;
+}

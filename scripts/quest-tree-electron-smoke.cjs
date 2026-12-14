@@ -1,0 +1,102 @@
+const { _electron: electron }=require('playwright');
+const {contentFixture}=require('../tests/content-fixtures.cjs');
+const assert=require('node:assert/strict');
+const p=require('node:path');
+const fs=require('node:fs/promises');
+
+async function run(){
+ const fixture=await contentFixture(true);
+ await fixture.service.install();
+ const trader=(await fixture.service.draft('traders')).definition;
+ Object.assign(trader,{name:'Canvas Trader',nickname:'Canvas Trader'});
+ let result=await fixture.service.save({kind:'traders',definition:trader,expectedDocumentRevision:0});
+ const quests=[];
+ for(const name of ['First Contact','Loose Ends']){
+   const quest=(await fixture.service.draft('quests')).definition;
+   Object.assign(quest,{name,traderId:trader.id,objectives:[{id: name==='First Contact'?'aaaaaaaaaaaaaaaaaaaaaaaa':'bbbbbbbbbbbbbbbbbbbbbbbb',type:'survive',count:1}]});
+   result=await fixture.service.save({kind:'quests',definition:quest,expectedDocumentRevision:result.document.revision});
+   quests.push(quest);
+ }
+ const env={...process.env,SPT_GEN_TEST_DATA:p.join(fixture.root,'settings'),SPT_GEN_TEST_HIDDEN:'1'};
+ delete env.ELECTRON_RUN_AS_NODE;
+ const app=await electron.launch({args:['.'],cwd:p.join(__dirname,'..'),env});
+ const errors=[];
+ try {
+   const page=await app.firstWindow();
+   page.setDefaultTimeout(10000);
+   page.on('pageerror',e=>errors.push(e.message));
+   await page.waitForFunction(()=>document.body?.dataset.ready==='true');
+   await page.locator('[data-home-kind="traders"]').click();
+   await page.getByRole('button',{name:'Edit Canvas Trader'}).click();
+   await page.getByRole('tab',{name:'Quests',exact:true}).click();
+   const newWindow=app.waitForEvent('window');
+   await page.getByRole('button',{name:'Open Quest Tree',exact:true}).click();
+   const tree=await newWindow;
+   tree.setDefaultTimeout(10000);
+   tree.on('pageerror',e=>errors.push(e.message));
+   await tree.getByRole('heading',{name:'Quest Tree',exact:true}).waitFor();
+   await tree.locator('.tree-node').nth(1).waitFor();
+   await tree.locator('.tree-node-head').filter({hasText:'Loose Ends'}).click();
+   await tree.getByLabel('Previous quest').selectOption(quests[0].id);
+   await tree.getByRole('button',{name:'Save prerequisite',exact:true}).click();
+   await tree.waitForFunction(()=>document.querySelectorAll('.tree-wire:not(.draft)').length===1);
+   assert.equal(await tree.locator('.tree-node.follow-up').count(),1);
+   const saved=JSON.parse(await fs.readFile(p.join(fixture.modPath,'content','generations.json'),'utf8'));
+   assert.equal(saved.quests.find(q=>q.id===quests[1].id).previousQuestId,quests[0].id);
+   const fullFit=async(width,height)=>{
+     await tree.setViewportSize({width,height});
+     await tree.getByRole('button',{name:'Fit view',exact:true}).click();
+     const bounds=await tree.evaluate(()=>{
+       const c=document.querySelector('#tree-canvas').getBoundingClientRect();
+       const d=document.querySelector('.tree-inspector').getBoundingClientRect();
+       return {w:innerWidth,h:innerHeight,body:document.documentElement.scrollWidth,canvas:c.height,bottom:d.bottom};
+     });
+     assert.ok(bounds.body<=bounds.w&&bounds.canvas>230&&bounds.bottom<=bounds.h,JSON.stringify(bounds));
+   };
+   await fullFit(1120,730);
+   await fullFit(1920,1032);
+   await fullFit(3440,1440);
+   const canvas=tree.locator('#tree-canvas');
+   const before=(await canvas.boundingBox()).height;
+   await tree.getByRole('button',{name:'Hide details'}).click();
+   assert.ok((await canvas.boundingBox()).height>before);
+   await tree.getByRole('button',{name:'Show details'}).click();
+   await tree.getByRole('button',{name:'Open quest editor',exact:true}).click();
+   await page.locator('.quest-sheet-form').waitFor({state:'visible'});
+   assert.equal(await page.locator('#edit-name').inputValue(),'Loose Ends');
+   const sourceFile=p.join(fixture.modPath,'content','generations.json');
+   const beforePlan=await fs.readFile(sourceFile);
+   await tree.setViewportSize({width:1120,height:730});
+   await tree.getByRole('button',{name:'Fit view',exact:true}).click();
+   await tree.waitForFunction(()=>!document.querySelector('#tree-add').disabled);
+   const add=await tree.locator('#tree-add').boundingBox(), area=await canvas.boundingBox();
+   await tree.mouse.move(add.x+add.width/2,add.y+add.height/2);await tree.mouse.down();
+   const drop={x:area.x+area.width*.69,y:area.y+area.height*.44};
+   await tree.mouse.move(drop.x,drop.y,{steps:10});await tree.mouse.up();
+   const blank=tree.locator('.planned-quest');
+   await blank.waitFor();
+   const draftId=await blank.getAttribute('data-id');
+   const bounds=await blank.boundingBox();
+   assert.ok(Math.abs(bounds.x+bounds.width/2-drop.x)<3);
+   await tree.getByLabel('Previous quest').selectOption(quests[1].id);
+   await tree.getByRole('button',{name:'Save prerequisite',exact:true}).click();
+   await tree.locator('.tree-wire[data-to="'+draftId+'"]').waitFor();
+   assert.deepEqual(await fs.readFile(sourceFile),beforePlan);
+   await tree.getByRole('button',{name:'Open quest editor',exact:true}).click();
+   await page.waitForFunction(id=>document.querySelector('.quest-sheet-form')?.dataset.questSheetId===id,draftId);
+   assert.equal(await page.locator('#edit-name').inputValue(),'');
+   assert.ok((await page.locator('#edit-previousQuestId').inputValue()).includes(quests[1].id));
+   await page.locator('#edit-name').fill('Quest planned on the canvas');
+   await page.getByRole('button',{name:'+ Add objective',exact:true}).click();
+   await page.getByLabel('Objective type',{exact:true}).selectOption('survive');
+   await page.locator('#save-generation').click();
+   await tree.getByText('Quest planned on the canvas',{exact:true}).waitFor();
+   assert.equal(await tree.locator('.planned-quest').count(),0);
+   const savedQuest=JSON.parse(await fs.readFile(sourceFile,'utf8')).quests.find(q=>q.id===draftId);
+   assert.equal(savedQuest.previousQuestId,quests[1].id);
+   assert.equal(await tree.locator('.tree-wire[data-to="'+draftId+'"]').getAttribute('data-from'),quests[1].id);
+   assert.deepEqual(errors,[]);
+   console.log('PASS: real Electron Quest Tree route, prerequisite persistence, fits desktop and ultrawide, inspector toggle, and return to the one-page editor.');
+ }finally{await app.evaluate(({app})=>app.exit(0)).catch(()=>{});await app.close().catch(()=>{});}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>SPT Generation Tool</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="navigation.css">
+  <link rel="stylesheet" href="bot-source.css">
+  <link rel="stylesheet" href="equipment-editor.css">
+  <link rel="stylesheet" href="tarkov-theme.css">
+  <script src="character-viewer.js" defer></script>
+  <script src="bot-gallery.js" defer></script>
+  <link rel="stylesheet" href="bot-gallery.css">
+  <script src="trader-gallery.js" defer></script>
+  <link rel="stylesheet" href="trader-gallery.css">
+  <script src="bot-source.js" defer></script>
+  <script src="clothing-editor.js" defer></script>
+  <link rel="stylesheet" href="item-inspect.css">
+  <script src="item-inspect.js" defer></script>
+  <script src="weapon-build-icons.js" defer></script>
+  <script src="weapon-build-preview.js" defer></script>
+  <script src="equipment-editor.js" defer></script>
+  <script src="inventory-rules.js" defer></script>
+  <script src="native-inventory.js" defer></script>
+  <link rel="stylesheet" href="native-inventory.css">
+  <script src="weapon-rules.js" defer></script>
+  <script src="gun-builder.js" defer></script>
+  <script src="renderer.js" defer></script>
+  <script src="property-language.js"></script>
+  <script src="item-model.js"></script>
+  <script src="item-inspect-editor.js"></script>
+  <script src="item-properties.js"></script>
+  <script src="stash-layout.js"></script>
+  <script src="item-economy.js"></script>
+  <script src="item-loot.js"></script>
+  <script src="item-loot-independent.js"></script>
+  <script src="item-catalog.js"></script>
+  <link rel="stylesheet" href="item-catalog.css">
+  <link rel="stylesheet" href="industrial-workspace.css">
+  <link rel="stylesheet" href="welcome.css">
+  <link rel="stylesheet" href="launch-gallery.css">
+  <link rel="stylesheet" href="trader-shell.css">
+  <link rel="stylesheet" href="trader-rounded.css">
+  <link rel="stylesheet" href="item-shell.css">
+  <link rel="stylesheet" href="item-editor-shell.css">
+  <link rel="stylesheet" href="workspace-loading.css">
+  <script src="voice-editor.js" defer></script>
+  <script src="behavior-editor.js" defer></script>
+  <script src="raid-editor.js" defer></script>
+  <link rel="stylesheet" href="raid-editor.css">
+  <link rel="stylesheet" href="zone-workspace.css">
+  <link rel="stylesheet" href="weapon-build-map.css">
+  <script src="zone-workspace.js" defer></script>
+  <link rel="stylesheet" href="item-rounded.css">
+  <link rel="stylesheet" href="character-rounded.css">
+  <link rel="stylesheet" href="equipment-stash.css">
+  <link rel="stylesheet" href="story-encounters.css">
+  <link rel="stylesheet" href="item-inspect-editor.css">
+  <link rel="stylesheet" href="quest-sheet.css">
+  <script src="workspace.js" defer></script>
+  <link rel="stylesheet" href="guided-tour.css">
+  <script src="guided-tour.js" defer></script>
+</head>
+<body data-view="welcome">
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3V10Z"/><path d="M9 20v-7h6v7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7Z"/><path d="M3 9h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 11 3 3 5-5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-10H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 6a8 8 0 0 1 14 6M4 12a8 8 0 0 0 14 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 3v3M9 3h6"/><rect x="4" y="6" width="16" height="14" rx="3"/><path d="M1 11v5m22-5v5M8 11v2m8-2v2m-7 4h6"/></symbol>
+    <symbol id="i-zone" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-item" viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10 9-5M12 13 3 8m9 5v9M7.5 5.5l9 5"/></symbol>
+    <symbol id="i-trader" viewBox="0 0 24 24"><path d="M3 10h18l-2-6H5l-2 6Zm1 0v10h16V10M9 20v-6h6v6"/><path d="M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
+  </svg>
+
+  <header class="titlebar">
+    <div class="titlebar-start"><button id="generator-menu-toggle" class="generator-menu-toggle" type="button" aria-label="Open generator menu" aria-expanded="false" aria-controls="generator-menu" title="Open generator menu"><svg class="icon"><use href="#i-menu"/></svg></button><div class="titlebar-brand"><img src="assets/mark.svg" alt="" width="22" height="22"><span>SPT <span class="titlebar-light">GENERATION TOOL</span></span><span class="build-tag">EARLY ACCESS</span></div><div class="home-brand"><span class="gallery-logo"><img src="assets/mark.svg" width="24" height="24" alt=""></span><span><b>SPT Generation Tool</b><small>BLACKWOOD STUDIO</small></span></div></div>
+    <button id="gallery-folder" class="gallery-folder" type="button" aria-haspopup="dialog" aria-controls="folder-dialog" disabled><span id="gallery-folder-text">Choose SPT Folder</span><span aria-hidden="true">▾</span></button>
+    <button id="tour-launch" type="button" aria-controls="generator-tour" aria-expanded="false">Guided tutorial</button>
+    <div class="window-controls">
+      <button id="minimize" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 12 12"><path d="M1 6h10"/></svg></button>
+      <button id="maximize" aria-label="Maximize or restore" title="Maximize or restore"><svg viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9"/></svg></button>
+      <button id="close" aria-label="Close" title="Close"><svg viewBox="0 0 12 12"><path d="m2 2 8 8m0-8-8 8"/></svg></button>
+    </div>
+  </header>
+
+  <button id="generator-menu-backdrop" class="generator-menu-backdrop" type="button" aria-label="Close generator menu" tabindex="-1" hidden></button>
+  <aside id="generator-menu" class="generator-drawer" role="dialog" aria-modal="true" aria-labelledby="generator-menu-title" hidden>
+    <div class="drawer-heading"><div><span class="drawer-eyebrow">YOUR CREATION TOOLS</span><h2 id="generator-menu-title">Generators</h2></div><button id="generator-menu-close" type="button" aria-label="Close generator menu" class="drawer-close">×</button></div>
+    <nav class="generator-links" aria-label="Generator workspaces">
+      <button class="workspace-nav generator-link" data-kind="bots" type="button" disabled><span class="generator-link-icon"><svg class="icon"><use href="#i-bot"/></svg></span><span class="generator-link-copy"><strong>Bot Gen</strong><small>Custom NPC presets</small></span><span class="generator-count" data-group="bots">0</span></button>
+      <button class="workspace-nav generator-link" data-kind="items" type="button" disabled><span class="generator-link-icon"><svg class="icon"><use href="#i-item"/></svg></span><span class="generator-link-copy"><strong>Item Gen</strong><small>Player items and equipment</small></span><span class="generator-count" data-group="items">0</span></button>
+      <button class="workspace-nav generator-link" data-kind="traders" type="button" disabled><span class="generator-link-icon"><svg class="icon"><use href="#i-trader"/></svg></span><span class="generator-link-copy"><strong>Trader Gen</strong><small>Traders and custom quests</small></span><span class="generator-count" data-group="traders">0</span></button>
+      <button class="workspace-nav generator-link" data-kind="raid" type="button" disabled><span class="generator-link-icon"><svg class="icon"><use href="#i-folder"/></svg></span><span class="generator-link-copy"><strong>Raid Editor</strong><small>Author map placement points</small></span></button>
+      <button class="workspace-nav generator-link" data-kind="zones" type="button" disabled><span class="generator-link-icon"><svg class="icon"><use href="#i-zone"/></svg></span><span class="generator-link-copy"><strong>WTT Zone System</strong><small>Browse and manage quest zones</small></span></button>
+    </nav>
+    <div class="drawer-tip"><svg class="icon"><use href="#i-info"/></svg><p>Each generator has its own library and editor. Your drafts stay in their workspace while you switch.</p></div>
+    <div class="drawer-bottom"><button id="home-button" class="drawer-home" type="button"><svg class="icon"><use href="#i-grid"/></svg>Welcome screen<svg class="icon"><use href="#i-arrow"/></svg></button><div class="drawer-status"><span class="rail-indicator" id="rail-indicator"></span>LOCAL WORKSPACE</div></div>
+  </aside>
+
+  <div class="shell">
+    <nav class="desktop-rail" aria-label="Workspaces">
+      <button type="button" class="desktop-rail-button" data-rail-kind="home" title="Workspaces" aria-label="Workspaces"><svg class="icon"><use href="#i-grid"/></svg><span>Workspaces</span></button>
+      <button type="button" class="desktop-rail-button" data-rail-kind="items" title="Items" aria-label="Items"><svg class="icon"><use href="#i-item"/></svg><span>Items</span></button>
+      <button type="button" class="desktop-rail-button" data-rail-kind="bots" title="NPCs" aria-label="NPCs"><svg class="icon"><use href="#i-bot"/></svg><span>NPCs</span></button>
+      <button type="button" class="desktop-rail-button" data-rail-kind="traders" title="Traders and quests" aria-label="Traders and quests"><svg class="icon"><use href="#i-trader"/></svg><span>Traders</span></button>
+      <button type="button" class="desktop-rail-button" data-rail-kind="raid" title="Raid Editor" aria-label="Raid Editor"><svg class="icon"><use href="#i-folder"/></svg><span>Raid</span></button>
+      <button type="button" class="desktop-rail-button" data-rail-kind="zones" title="WTT Zone System" aria-label="WTT Zone System"><svg class="icon"><use href="#i-zone"/></svg><span>Zones</span></button>
+      <button type="button" id="desktop-rail-expand" class="desktop-rail-expand" title="Expand navigation" aria-label="Expand navigation" aria-pressed="false"><svg class="icon"><use href="#i-menu"/></svg><span>Collapse</span></button>
+    </nav>
+
+    <nav class="trader-shell-nav workshop-shell-nav" aria-label="Workspace navigation">
+      <button type="button" class="trader-shell-back" data-trader-nav="home">&#8592; Workspaces</button>
+      <span class="trader-shell-label">Workspaces</span>
+      <button type="button" data-trader-nav="traders">Trader Gen</button>
+      <button type="button" data-trader-nav="items">Item Workshop</button>
+      <button type="button" data-trader-nav="bots">Character Workshop</button>
+      <button type="button" data-trader-nav="raid">Raid Editor</button>
+      <button type="button" data-trader-nav="zones">WTT Zone System</button>
+    </nav>
+
+    <main>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><span>YOUR WORKSPACE</span><span class="breadcrumb-slash">/</span><span id="breadcrumb-current">Getting started</span><span class="iteration">GENERATION WORKSHOP</span></nav>
+      <nav class="native-workspace-nav" aria-label="Generation workspaces"><button type="button" data-workspace-shortcut="bots">Character workshop</button><button type="button" data-workspace-shortcut="items">Item workshop</button><button type="button" data-workspace-shortcut="traders">Traders &amp; quests</button><button type="button" data-workspace-shortcut="raid">Raid editor</button><button type="button" data-workspace-shortcut="zones">WTT Zone System</button></nav>
+
+      <section id="workspace-home" class="workspace-home" aria-labelledby="picker-title"><div class="gallery-hero"><span class="gallery-ey">BLACKWOOD STUDIO / SPT GEN</span><h1 id="picker-title" tabindex="-1">Build your Tarkov.</h1><p id="gallery-description">Checking your SPT installation...</p></div>
+<div id="home-companion" class="home-companion" hidden>
+  <div role="status"><strong id="home-companion-title">Checking Generator companion…</strong><p id="home-companion-description"></p></div>
+  <div class="home-companion-actions"><button id="home-companion-scan" class="secondary-button" type="button">Rescan</button><button id="home-companion-install" class="primary-button" type="button" hidden>Install companion</button></div>
+</div>
+<div id="companion-online-panel" class="home-companion" hidden>
+  <div><strong>Online companion updates</strong>
+    <p>Check GitHub for the selected SPT version. No SPT files, profile data or local paths are sent. This does not download or install a mod.</p>
+    <p id="companion-online-status" role="status"></p>
+  </div>
+  <div class="home-companion-actions">
+    <label><input id="companion-online-optin" type="checkbox"> Check on startup and folder change</label>
+    <button id="companion-online-check" class="secondary-button" type="button">Check GitHub</button>
+  </div>
+</div><div class="gallery-head"><div><span class="gallery-ey">LAUNCH GALLERY</span><h2>Your workspaces</h2></div><p>5 tools · One SPT installation</p></div><div class="workspace-home-grid"><button class="gallery-poster" type="button" data-home-kind="traders" aria-label="Open Trader Gen" disabled><span class="picker-card-number" aria-hidden="true">01</span><strong>Trader Gen</strong><span class="picker-card-description">Shops, loyalty and quests</span><span class="gallery-go" aria-hidden="true">Open <span>↗</span></span></button>
+<button class="gallery-poster" type="button" data-home-kind="items" aria-label="Open Item Workshop" disabled><span class="picker-card-number" aria-hidden="true">02</span><strong>Item Workshop</strong><span class="picker-card-description">Custom gear and loot rules</span><span class="gallery-go" aria-hidden="true">Open <span>↗</span></span></button>
+<button class="gallery-poster" type="button" data-home-kind="bots" aria-label="Open Character Workshop" disabled><span class="picker-card-number" aria-hidden="true">03</span><strong>Character Workshop</strong><span class="picker-card-description">NPCs, equipment and deployments</span><span class="gallery-go" aria-hidden="true">Open <span>↗</span></span></button>
+<button class="gallery-poster" type="button" data-home-kind="raid" aria-label="Open Raid Editor" disabled><span class="picker-card-number" aria-hidden="true">04</span><strong>Raid Editor</strong><span class="picker-card-description">Maps and raid packs</span><span class="gallery-go" aria-hidden="true">Open <span>↗</span></span></button>
+<button class="gallery-poster" type="button" data-home-kind="zones" aria-label="Open WTT Zone System" disabled><span class="picker-card-number" aria-hidden="true">05</span><strong>WTT Zone System</strong><span class="picker-card-description">Quest zones from your raid packs</span><span class="gallery-go" aria-hidden="true">Open <span>↗</span></span></button></div></section>
+
+      <section id="workspace-loading" class="workspace-loading" aria-labelledby="workspace-loading-title" hidden>
+        <div class="workspace-loading-card">
+          <span class="workspace-loading-mark" aria-hidden="true"><svg class="icon"><use href="#i-grid"/></svg></span>
+          <p class="workspace-loading-label">BLACKWOOD STUDIO / LOCAL WORKSPACE</p>
+          <h2 id="workspace-loading-title" tabindex="-1">Opening workspace</h2>
+          <p id="workspace-loading-message" role="status">Reading your SPT catalog and saved creations.</p>
+          <div class="workspace-loading-line" aria-hidden="true"></div>
+          <button id="workspace-loading-retry" class="secondary-button" type="button" hidden>Try again</button>
+        </div>
+      </section>
+
+      <section id="generation-workspace" class="generation-workspace" aria-label="Generation workspace" hidden>
+        <div class="workspace-heading"><div><span class="eyebrow" id="workspace-eyebrow">BOT GEN / YOUR WORKSPACE</span><h2 id="workspace-title" tabindex="-1">Bot Gen</h2><p id="workspace-description">Create and manage your custom bot presets.</p></div><button id="refresh-workspace" class="secondary-button" type="button">Refresh status</button></div>
+        <div id="character-sections" class="generator-sections" role="tablist" aria-label="Character Workshop sections" hidden><button id="tab-bots" type="button" role="tab" aria-controls="generator-panel" aria-selected="true" data-kind="bots">NPCs</button><button id="tab-encounters" type="button" role="tab" aria-controls="generator-panel" aria-selected="false" tabindex="-1" data-kind="encounters">Story encounters<span id="encounter-tab-count">0</span></button></div>
+        <div id="companion-banner" class="companion-banner" role="status"><span class="status-light"></span><div><strong id="companion-title">Loading your workspace…</strong><p id="companion-description">Reading your SPT installation.</p></div><button id="install-companion" class="secondary-button" type="button" hidden>Install server companion</button></div>
+        <div id="generator-panel" class="workspace-content"><aside class="library"><div class="library-heading"><h3 id="library-heading">Bot library</h3><span id="library-total">0</span><button id="reset-workspace-layout" type="button" title="Reset library width" aria-label="Reset library width">↺</button></div><input id="library-search" class="workspace-input" type="search" placeholder="Find a bot preset…" aria-label="Search bot presets"><p id="library-scope" class="library-scope">BOT PRESETS</p><div id="new-buttons" class="new-buttons"></div><div id="generation-list" class="generation-list"></div></aside><div id="library-divider" class="library-divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize library" aria-valuemin="160" aria-valuemax="420"></div><div id="generation-editor" class="generation-editor"></div></div>
+      </section>
+
+      <footer class="statusbar"><span><span class="status-light" id="status-light"></span><span id="connection-status">AWAITING SETUP</span><span class="footer-divider">/</span><span id="active-workshop-status">WORKSPACE</span></span><span class="statusbar-right"><button id="examples" type="button" hidden>Examples</button><button id="open-server" type="button" hidden>Open server folder</button><span class="home-footer-label">Local SPT installation</span><span class="workspace-footer-label">LOCAL WORKSPACE<span class="footer-divider">/</span><span id="app-version">VERSION 0.1.0</span></span></span></footer>
+    </main>
+  </div>
+  <dialog id="folder-dialog" aria-labelledby="folder-dialog-title"><form id="setup-form" novalidate><span class="gallery-ey">LOCAL INSTALLATION</span><h2 id="folder-dialog-title">SPT folder</h2><p>Choose the SPT installation your tools should use.</p><input id="directory" type="text" autocomplete="off" spellcheck="false" aria-label="SPT folder path" aria-describedby="folder-message"><p id="folder-message" role="status" aria-live="polite" hidden></p><div class="gallery-dialog-actions"><button id="browse" type="button">Browse...</button><button id="cancel-folder" type="button">Cancel</button><button id="save" type="submit">Use this folder</button></div></form></dialog>
+<svg id="tour-spotlight" aria-hidden="true" hidden><path id="tour-shade" fill-rule="evenodd"></path><rect id="tour-ring" rx="7" ry="7" hidden></rect></svg>
+<aside id="generator-tour" aria-labelledby="tour-title" aria-describedby="tour-description" hidden>
+  <span id="tour-step" aria-live="polite"></span>
+  <h2 id="tour-title" tabindex="-1"></h2><p id="tour-description"></p>
+  <label for="tour-chapter">Jump to a step</label><select id="tour-chapter"></select>
+  <div class="tour-buttons"><button type="button" id="tour-skip" class="secondary-button">Exit</button><button type="button" id="tour-open" class="secondary-button" hidden>Open workspace</button><button type="button" id="tour-back" class="secondary-button">Back</button><button type="button" id="tour-next" class="primary-button">Next</button></div>
+</aside>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

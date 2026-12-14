@@ -1,0 +1,24 @@
+html, body.raid-weapon-page { min-width: 0; height: 100%; }
+body.raid-weapon-page { display: grid; grid-template-rows: auto minmax(0,1fr) auto; padding: 0; overflow: hidden; color: #e2e6de; background: #101815; }
+.raid-weapon-header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 26px; background:#18231d; border-bottom:1px solid #405145; }
+.raid-weapon-header h1 { margin:1px 0; font-size:27px; letter-spacing:.02em; }
+.raid-weapon-header p { color:#bfd1b1; margin:0; font-size:11px; letter-spacing:.11em; }
+.raid-weapon-header .raid-weapon-caption { font-size:12px; letter-spacing:0; color:#abb9ac; }
+.raid-weapon-stage { min-height:0; display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); padding:16px 20px; gap:14px; }
+.raid-weapon-stage>.gun-builder { background:#161f19; border:1px solid #384b3b; overflow:hidden; }
+.raid-weapon-stage .weapon-build-preview { height:auto; min-height:0; background:radial-gradient(ellipse at 50% 46%,#2c3c37,#121e1b 75%); border-color:#384b3b; }
+.raid-weapon-stage .weapon-preview-canvas,.raid-weapon-stage .gun-content { min-height:0; }
+.raid-weapon-stage .gun-content { padding:15px 14px; }
+.raid-weapon-stage .gun-content>.workspace-input { width:100%; font-size:13px; }
+.raid-weapon-stage .gun-item-card>span,.raid-weapon-stage .gun-validation,.raid-weapon-stage .gun-attachment-slot strong,.raid-weapon-stage .gun-attachment-slot>span,.raid-weapon-stage .gun-step { font-size:12px; }
+.raid-weapon-stage .gun-attachment-slot small { font-size:9px; }
+.raid-weapon-stage .gun-item-card { min-height:95px; }
+.raid-weapon-stage .gun-item-picture { height:57px; }
+.raid-weapon-stage .gun-status,.raid-weapon-stage .gun-footer p { font-size:11px; }
+.raid-weapon-stage button:focus-visible,.raid-weapon-stage input:focus-visible { outline-offset:1px; }
+.raid-weapon-quick { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.raid-weapon-quick button { flex:1 0 auto; font-size:11px; }
+.raid-weapon-placeholder { color:#9bad91; font:600 16px var(--mono); letter-spacing:.14em; }
+.raid-weapon-footer { display:flex; justify-content:space-between; gap:10px; padding:9px 26px; border-top:1px solid #35453a; font-size:11px; color:#b3c1b4; }
+.raid-weapon-footer span:first-child { letter-spacing:.13em; color:#c6d6b6; }
+@media(max-width:830px){ .raid-weapon-header { padding:13px 17px; } .raid-weapon-stage{padding:10px;gap:10px;} }

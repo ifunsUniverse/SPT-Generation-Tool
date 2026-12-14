@@ -1,0 +1,189 @@
+.generation-workspace[data-kind="raid"]>.workspace-heading,.generation-workspace[data-kind="raid"]>#companion-banner{display:none}
+.standalone-raid{display:flex;flex-direction:column;gap:10px;min-height:calc(100vh - 175px);color:#c4c9c0}
+.standalone-raid-maps{border:1px solid #3d5256;background:#101c20;padding:10px 12px;min-width:0}
+.standalone-raid-map-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.standalone-raid-map-heading button{border:1px solid #526369;background:#1b2b30;color:#cad0c4;padding:7px 10px;cursor:pointer}
+.standalone-raid-discovery{display:flex;align-items:center;gap:10px;padding:8px 2px 12px;color:#c7c8a9;font-size:11px;letter-spacing:.04em}
+.standalone-raid-discovery[data-error="true"]{color:#e2a298}
+.standalone-raid-discovery .standalone-raid-loading-track{margin-left:auto;width:120px}
+.standalone-raid-map-skeleton{display:flex;flex:0 0 140px;min-height:112px;box-sizing:border-box;flex-direction:column;gap:9px;padding:12px;border:1px solid #34494b;background:linear-gradient(110deg,#1b2c30 12%,#304043 30%,#1b2c30 48%);background-size:280% 100%;animation:raid-map-shimmer 1.7s linear infinite}
+.standalone-raid-map-skeleton span{display:block;height:9px;background:#6c7c7555}.standalone-raid-map-skeleton span:first-child{width:28px;height:28px;margin-bottom:9px}.standalone-raid-map-skeleton span:nth-child(2){width:85%}.standalone-raid-map-skeleton span:last-child{width:55%;margin-top:auto}
+.standalone-raid-loading-icon{display:inline-block;flex:none;width:18px;height:18px;border:2px solid #596b66;border-top-color:#c4c4a4;border-radius:50%;animation:raid-loading-spin .9s linear infinite}
+.standalone-raid-loading-track{position:relative;display:block;height:3px;overflow:hidden;background:#34494a}
+.standalone-raid-loading-fill{display:block;height:100%;background:#b8ba91;transition:width .2s ease}
+.standalone-raid-loading-track[data-indeterminate="true"] .standalone-raid-loading-fill{position:absolute;width:35%!important;animation:raid-loading-sweep 1.5s ease-in-out infinite}
+.standalone-raid-discovery[hidden],.standalone-raid-viewport-loading[hidden]{display:none}
+@keyframes raid-loading-spin{to{transform:rotate(360deg)}}
+@keyframes raid-map-shimmer{to{background-position-x:-280%}}
+@keyframes raid-loading-sweep{from{left:-35%}to{left:100%}}
+.standalone-raid-map-cards{display:flex;gap:8px;overflow-x:auto;padding:2px 1px 7px;scrollbar-color:#68795f #0c191d}
+.standalone-raid-map-card{display:flex;flex:0 0 140px;min-height:112px;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;overflow:hidden;border:1px solid #465c5d;background:linear-gradient(145deg,#24363a,#111d22);color:#c4c9c0;padding:8px;cursor:pointer}
+.standalone-raid-map-card:hover,.standalone-raid-map-card[aria-pressed="true"]{border-color:#c9c5a6;box-shadow:0 0 0 1px #aaa886,0 0 14px #a7a98c44}
+.standalone-raid-map-card:disabled{opacity:.58;cursor:not-allowed}
+.standalone-raid-map-card strong{font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.standalone-raid-map-card small{font-size:10px;color:#9eb0ac}
+.standalone-raid-map-card em{font-size:10px;font-style:normal;color:#c6c4a4;margin-top:auto}
+.standalone-raid-map-card[data-status="Unsupported"] em{color:#ec988c}
+.standalone-raid-map-symbol{font-size:22px;line-height:1;color:#a9aea1;opacity:.8;letter-spacing:-.1em}
+.standalone-raid-map-info{border-top:1px solid #344a4e;padding-top:7px;color:#aebbb5;font-size:11px;overflow-wrap:anywhere}
+.standalone-raid-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;border:1px solid #3d5256;background:#132227;padding:9px}
+.standalone-raid-toolbar>button,.standalone-raid-modes>button,.standalone-raid-inspector button{border:1px solid #526369;background:#1b2b30;color:#cad0c4;padding:9px 12px;cursor:pointer}
+.standalone-raid-toolbar>button:hover,.standalone-raid-modes>button:hover,.standalone-raid-inspector button:hover{border-color:#c8c5a3;background:#2c3839}
+.standalone-raid-toolbar>.primary-button{background:#b7b49e;color:#152022;border-color:#d4d0b8;width:auto;min-width:110px}
+.standalone-raid-toolbar select{max-width:175px;height:36px}
+.standalone-raid-modes{display:flex;gap:2px;margin-left:auto}
+.standalone-raid-modes button[aria-pressed="true"]{background:#b7b49e;color:#152022}
+.standalone-raid-coord{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#9db0ae}
+.standalone-raid-body{display:grid;grid-template-columns:minmax(230px,280px) minmax(450px,1fr) minmax(280px,340px);gap:10px;flex:1;min-height:590px}
+.standalone-raid-hierarchy,.standalone-raid-inspector{border:1px solid #3d5256;background:#101c20;padding:15px;min-width:0;overflow:auto}
+.standalone-raid-hierarchy h3,.standalone-raid-inspector h3{margin:0 0 8px;font-size:19px}
+.standalone-raid-hierarchy>p{font-size:11px;line-height:1.4;color:#8ea3a2}
+.standalone-raid-tree h4{margin:20px 0 8px;border-bottom:1px solid #395056;padding-bottom:6px;text-transform:uppercase;font-size:11px;letter-spacing:.08em;color:#c4c4a6}
+.standalone-raid-row{display:block;width:100%;text-align:left;margin:4px 0;padding:10px;border:1px solid #35484d;background:#17262b;color:#bdc7c2;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.standalone-raid-row[data-kind="loot"]{border-left:3px solid #55d2e3}.standalone-raid-row[data-kind="bot"]{border-left:3px solid #e97750}
+.standalone-raid-row[aria-selected="true"]{background:#334346;border-color:#c2c2a6}
+.standalone-raid-empty{color:#839593;font-size:12px;line-height:1.5}
+.standalone-raid-viewport{border:1px solid #4c6263;background:radial-gradient(ellipse at 50% 45%,#24373a,#0c191d 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;min-width:0}
+.standalone-raid-viewport-loading{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;width:min(360px,100%);margin:10px 0 14px;color:#c7c8a9;font-size:12px}
+.standalone-raid-viewport-loading .standalone-raid-loading-track{flex-basis:100%;height:4px}
+.standalone-raid-viewport h3{font-size:30px;margin:15px 0 8px}.standalone-raid-viewport p{max-width:550px;line-height:1.5;color:#aabbb8;overflow-wrap:anywhere}
+.standalone-raid-viewport>span:not(.eyebrow){padding:10px 14px;background:#14262a;border:1px solid #476066;color:#d0d0b4;font-size:12px}
+.standalone-raid-viewport .standalone-raid-help{font-size:11px;margin-top:30px;color:#8ea4a3}
+.standalone-raid-fields{display:flex;flex-direction:column;gap:10px}
+.standalone-raid-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:#a8b4ad}
+.standalone-raid-field input[type="checkbox"]{align-self:flex-start;width:16px;height:16px}
+.standalone-raid-vector{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-top:1px solid #344a4e;padding-top:9px}
+.standalone-raid-vector>strong{grid-column:1/-1;font-size:12px}
+.standalone-raid-vector .workspace-input{min-width:0;width:100%;box-sizing:border-box}
+.standalone-raid-hint{font-size:11px;line-height:1.5;color:#b6aa81}
+.standalone-raid-inspector .danger-button{color:#ef968d;border-color:#91524f}
+.standalone-raid-footer{padding:9px 12px;background:#222721;border:1px solid #626448;font-size:11px;color:#d0ceb0}
+@media(max-width:1150px){.standalone-raid-body{grid-template-columns:220px minmax(350px,1fr) 260px}}
+@media(max-width:900px){.standalone-raid-body{grid-template-columns:1fr}.standalone-raid-viewport{min-height:420px}.standalone-raid-hierarchy,.standalone-raid-inspector{max-height:360px}}
+@media(prefers-reduced-motion:reduce){.standalone-raid-map-skeleton,.standalone-raid-loading-icon,.standalone-raid-loading-fill{animation:none!important}}
+/* The launcher uses the shared shell art, not a second opaque workbench. */
+body[data-view="workspace"][data-workshop-shell="raid"] {background-position:right center;}
+body[data-workshop-shell="raid"] .generation-workspace[data-kind="raid"] .workspace-content.raid-workspace>.generation-editor {
+  padding:0;border:0;background:transparent;box-shadow:none;overflow:auto;
+}
+body[data-workshop-shell="raid"] .generation-workspace[data-kind="raid"] {
+  padding:0;
+}
+.generation-editor>.standalone-raid:has(.raid-landing) {min-height:100%;box-sizing:border-box;}
+.raid-landing {
+  --raid-gold:#c9ad71;--raid-line:#56624a;--raid-muted:#b8bfaf;
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;
+  box-sizing:border-box;padding:clamp(18px,3.1vh,44px) clamp(16px,3vw,54px);
+  color:#e6e7dd;font:13px 'Segoe UI',sans-serif;
+}
+.raid-landing-hero {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:end;gap:10px 14px;
+  box-sizing:border-box;width:100%;min-height:clamp(123px,23vh,210px);padding:clamp(15px,2.2vh,27px) clamp(13px,1.5vw,23px);
+  background:linear-gradient(100deg,#10160fcf 0%,#12191086 49%,#10160f34 100%);border-radius:7px;
+}
+.raid-landing-intro {align-self:start;}
+.raid-landing-hero .eyebrow {color:var(--raid-gold);font:700 11px 'Segoe UI',sans-serif;letter-spacing:.08em;text-transform:uppercase;}
+.raid-landing-hero h2 {margin:5px 0 6px;font:700 clamp(25px,2.8vw,42px)/1.15 'Segoe UI',sans-serif;color:#eeefe2;}
+.raid-landing-description {color:#d2d5c7;line-height:1.4;margin:0;}
+.raid-landing-local {color:#ded9bd;font-size:10px;text-transform:uppercase;letter-spacing:.07em;margin:clamp(14px,3vh,36px) 0 0;}
+.raid-landing-launch-row {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;align-self:end;gap:8px;max-width:300px;}
+.raid-landing .raid-landing-launch {
+  width:auto;min-width:98px;min-height:35px;padding:7px 15px;border:1px solid #8c784d;border-radius:4px;
+  background:#30301e;color:#ebd9a8;text-transform:none;letter-spacing:0;font:700 12px 'Segoe UI',sans-serif;cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.raid-landing .raid-landing-launch:is(:hover,:focus-visible):not(:disabled) {background:#d4b673;border-color:#edcd86;color:#1b1d13;transform:none;}
+.raid-landing .raid-landing-launch:disabled {opacity:.65;cursor:progress;}
+.raid-landing-badge:not([hidden]) {display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:4px;background:#182216e8;color:#d4d9c8;font-size:10px;}
+.raid-landing-badge::before {content:"";width:6px;height:6px;border-radius:50%;background:#a6c884;}
+.raid-landing-badge:is([data-state="loading"],[data-state="starting"])::before {background:#e0c175;animation:raid-badge-pulse 1.2s ease-in-out infinite;}
+.raid-landing-badge[data-state="error"]::before {background:#f29f90;}
+@keyframes raid-badge-pulse {50%{opacity:.35}}
+.raid-landing-hero .standalone-raid-viewport-loading {grid-column:1/-1;justify-content:flex-start;width:min(380px,100%);margin:0;}
+.raid-landing-error {grid-column:1/-1;margin:0;font-size:12px;color:#ffc1b4;background:#35231f;padding:7px 10px;border-radius:4px;}
+.raid-landing-panel {
+  display:flex;flex-direction:column;width:min(100%,365px);box-sizing:border-box;
+  padding:11px 12px;border:1px solid var(--raid-line);border-radius:7px;background:#171d13ed;box-shadow:0 5px 20px #0005;
+}
+.raid-landing-pack-header {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.raid-landing-panel h3,.raid-landing-tools-panel h3 {margin:0;color:#ebece1;font:700 15px 'Segoe UI',sans-serif;}
+.raid-landing-pack-count {padding:2px 8px;border-radius:3px;background:#373522;color:#e8d29c;font-size:11px;}
+.raid-landing-pack-subtitle {color:var(--raid-muted);font-size:11px;margin:2px 0 7px;}
+.raid-landing-list {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.raid-landing-pack-list {
+  max-height:clamp(72px,calc(100vh - 435px),219px);overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#747e61 #252c1f;scrollbar-width:thin;scrollbar-gutter:stable;padding-right:2px;
+}
+.raid-landing-pack-list .standalone-raid-empty {margin:5px 0;color:var(--raid-muted);}
+.raid-landing-row {
+  flex:none;display:flex;flex-direction:column;gap:2px;box-sizing:border-box;
+  width:100%;min-width:0;text-align:left;padding:5px 8px;border:1px solid transparent;border-radius:4px;
+  background:#2b3324;color:#e0e3d7;cursor:pointer;font:12px 'Segoe UI',sans-serif;
+}
+.raid-landing-row:is(:hover,:focus-visible):not(:disabled) {border-color:#a78e58;background:#38442e;}
+.raid-landing-row:disabled {color:#c1c4b7;cursor:not-allowed;}
+.raid-landing-pack-list .raid-landing-row {flex-direction:row;justify-content:space-between;align-items:center;gap:8px;}
+.raid-landing-pack-identity {display:grid;gap:2px;min-width:0;}
+.raid-landing-row strong,.raid-landing-row small {overflow-wrap:anywhere;}
+.raid-landing-row strong {font-size:12px;font-weight:600;}
+.raid-landing-row small {font-size:10px;color:var(--raid-muted);}
+.raid-pack-validity {
+  display:inline-flex;flex:none;align-items:center;gap:5px;padding:3px 6px;border-radius:3px;
+  background:#2d452d;color:#cce8b7;font-size:10px;font-weight:700;
+}
+.raid-pack-validity::before {content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}
+.raid-pack-validity[data-state="warning"] {background:#4b3b21;color:#f1d08d;}
+.raid-pack-validity[data-state="blocked"] {background:#4e2b25;color:#ffb0a2;}
+.raid-pack-validity[data-state="unknown"] {background:#353a31;color:#d2d5cb;}
+.raid-landing-advanced {align-self:flex-start;border:1px solid #586148;border-radius:5px;background:#171d13eb;padding:5px 9px;color:#d5dacb;}
+.raid-landing-advanced[open] {box-sizing:border-box;width:min(100%,580px);padding:10px 12px;}
+.raid-landing-advanced summary {cursor:pointer;color:#dcca9a;font-size:11px;}
+.raid-landing-advanced summary:hover {color:#ffdf91;}
+.raid-landing-tools-status {display:block;margin-top:9px;color:#e2dfca;font-size:12px;}
+.raid-landing-advanced .standalone-raid-notice {margin:4px 0 10px;color:var(--raid-muted);font-size:11px;}
+.raid-landing-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+.raid-landing-tools-panel h3 {font-size:12px;margin-bottom:4px;}
+.raid-landing-tools {display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:8px 0;}
+.raid-landing-tools button {border:1px solid var(--raid-line);background:#2a3425;color:#dddccd;padding:8px 11px;cursor:pointer;}
+.raid-landing-tools button:hover {border-color:#c8b27d;}
+.raid-landing-tools select {max-width:min(190px,100%);height:34px;}
+@media(max-width:620px){.raid-landing-hero,.raid-landing-grid{grid-template-columns:minmax(0,1fr);}.raid-landing-launch-row{justify-self:end;}}
+@media(prefers-reduced-motion:reduce){.raid-landing-badge::before{animation:none!important;}.raid-landing .raid-landing-launch{transition:none;}}
+
+.raid-landing-pack-list .raid-landing-row[aria-disabled="true"] { color:#c1c4b7;cursor:context-menu; }
+.raid-pack-context-menu,.raid-pack-delete-dialog {
+  position:fixed;box-sizing:border-box;border:1px solid #667054;border-radius:6px;
+  color:#e4e6da;background:#1b2318;box-shadow:0 8px 24px #0009;font:13px 'Segoe UI',sans-serif;
+}
+.raid-pack-context-menu { inset:auto;margin:0;padding:4px; }
+.raid-pack-context-menu button,.raid-pack-delete-actions button {
+  border:1px solid #667054;border-radius:4px;background:#2b3324;color:#e4e6da;padding:7px 10px;cursor:pointer;
+}
+.raid-pack-context-menu .raid-pack-danger,.raid-pack-delete-actions .raid-pack-danger { color:#ffc1b4; }
+.raid-pack-context-menu button:hover,.raid-pack-delete-actions button:hover { background:#393e2e; }
+.raid-pack-context-menu button:disabled { cursor:not-allowed;opacity:.7; }
+.raid-pack-delete-dialog { width:min(390px,calc(100vw - 28px));padding:18px; }
+.raid-pack-delete-dialog::backdrop { background:#0009; }
+.raid-pack-delete-dialog h3 { margin:0;color:#ebece1;font-size:16px;overflow-wrap:anywhere; }
+.raid-pack-delete-dialog p { line-height:1.5;margin:9px 0 18px; }
+.raid-pack-delete-actions { display:flex;justify-content:flex-end;gap:8px; }
+.raid-pack-feedback { margin:8px 0 0;font-size:11px;color:#cce8b7;overflow-wrap:anywhere; }
+.raid-pack-feedback[data-error="true"] { color:#ffc1b4; }
+
+.standalone-raid-group-card {
+  min-width: 0;
+  display: grid;
+  gap: 7px;
+  margin: 4px 0 10px;
+  padding: 9px;
+  border: 1px solid #455646;
+  background: #243126;
+}
+.standalone-raid-group-card legend {
+  padding: 0 5px;
+  color: #bfd1b4;
+  font-weight: 650;
+}
+.standalone-raid-group-card details > * + * { margin-top: 6px; }
+.standalone-raid-group-card .standalone-raid-hint:empty { display: none; }
+

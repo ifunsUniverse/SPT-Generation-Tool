@@ -1,0 +1,256 @@
+/* The intro and the standalone Raid Editor retain their existing artwork. */
+body[data-view="welcome"] #active-workshop-status,body[data-view="welcome"] #connection-status+.footer-divider {display:none;}
+body[data-view="workspace"] {
+  --bg:#101110; --panel:#1c1e1d; --elevated:#272a26; --line:#3b4037;
+  --text:#d8d5c7; --muted:#999d90; --faint:#6c7269;
+  --accent:#b4aa89; --accent-dark:#535b40;
+  --success:#879d70; --warning:#c5a36a; --error:#b96d60;
+  height:100vh; overflow:hidden;
+  background:#101110;
+}
+body[data-view="workspace"] .titlebar {position:relative;z-index:20;flex:none;height:42px;background:#171a17;border-color:var(--line);}
+body[data-view="workspace"] .shell {height:calc(100vh - 42px);min-height:0;align-items:stretch;overflow:hidden;}
+body[data-view="workspace"] main {min-height:0;min-width:0;height:100%;overflow:hidden;background:linear-gradient(90deg,#101110b8,#1011108c),url('assets/industrial-surface.svg') repeat;}
+body[data-view="workspace"] .breadcrumb {flex:none;height:34px;margin:0 20px;border-bottom:1px solid var(--line);background:#171a17e8;}
+body[data-view="workspace"] .native-workspace-nav {display:none;}
+body[data-view="workspace"] .welcome-layout {display:none;}
+body[data-view="workspace"] .generation-workspace {flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;margin:0;padding:0 20px;}
+body[data-view="workspace"] .workspace-home {flex:1;min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:26px clamp(20px,4vw,64px);background:linear-gradient(90deg,#10111044,transparent);}
+body[data-view="workspace"] .workspace-home .eyebrow {font-size:10px;color:var(--success);margin-bottom:9px;}
+body[data-view="workspace"] .workspace-home h1 {font:500 clamp(28px,3vw,40px) 'Bahnschrift Condensed','Arial Narrow',sans-serif;color:var(--text);letter-spacing:0;text-transform:none;}
+body[data-view="workspace"] .workspace-home>p {margin:8px 0 24px;color:var(--muted);}
+body[data-view="workspace"] .workspace-home-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:960px;}
+body[data-view="workspace"] .workspace-home-grid button {display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-content:center;min-height:110px;padding:17px;text-align:left;background:#272a26e8;border:1px solid var(--line);color:var(--text);}
+body[data-view="workspace"] .workspace-home-grid button:hover {background:#353b31;border-color:#778363;}
+body[data-view="workspace"] .workspace-home-grid .icon {grid-row:1/3;width:23px;height:23px;color:var(--success);}
+body[data-view="workspace"] .workspace-home-grid strong {font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+body[data-view="workspace"] .workspace-home-grid span {color:var(--muted);font-size:11px;}
+body[data-view="workspace"] .workspace-heading {flex:none;margin:0;padding:12px 0 9px;border-bottom:1px solid var(--line);}
+body[data-view="workspace"] .workspace-heading h2 {font-size:21px;margin:0;}
+body[data-view="workspace"] .workspace-heading p {font-size:11px;}
+body[data-view="workspace"] .generator-sections {flex:none;margin:0;padding:6px 0;border-color:var(--line);}
+body[data-view="workspace"] .companion-banner {flex:none;padding:7px 10px;margin:7px 0;min-height:0;background:var(--elevated);border-color:var(--line);}
+body[data-view="workspace"] .companion-banner p {font-size:10px;}
+body[data-view="workspace"] .workspace-content {flex:1;min-height:0;min-width:0;align-items:stretch;overflow:hidden;gap:0;grid-template-columns:220px minmax(0,1fr);}
+body[data-view="workspace"] .workspace-content>.library {min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;padding:13px 12px;border:1px solid var(--line);border-right:0;background:#1c1e1dea;}
+body[data-view="workspace"] .workspace-content>.generation-editor {min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:0;padding:16px;background:#1c1e1de8;box-shadow:none;}
+body[data-view="workspace"] .statusbar {flex:none;min-height:28px;margin:0;padding:5px 20px;border-color:var(--line);background:#252923;color:var(--muted);}
+body[data-view="workspace"] .desktop-rail {display:flex;flex:none;flex-direction:column;align-items:stretch;gap:4px;width:64px;min-height:0;padding:10px 6px;background:#1c1e1d;border-right:1px solid var(--line);transition:width .15s ease;}
+body[data-view="workspace"].rail-expanded .desktop-rail {width:176px;}
+.desktop-rail {display:none;}
+.desktop-rail-button,.desktop-rail-expand {display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:7px 9px;border:1px solid transparent;background:transparent;color:#999d90;text-align:left;font-size:11px;}
+.desktop-rail-button .icon,.desktop-rail-expand .icon {width:19px;height:19px;flex:none;}
+.desktop-rail-button>span,.desktop-rail-expand>span {display:none;white-space:nowrap;}
+.rail-expanded .desktop-rail-button>span,.rail-expanded .desktop-rail-expand>span {display:inline;}
+.desktop-rail-button:hover,.desktop-rail-expand:hover {background:#32372e;color:#d8d5c7;}
+.desktop-rail-button[aria-current="page"] {background:#535b40;color:#e7e5d8;border-color:#707962;box-shadow:inset 3px 0 #b4aa89;}
+.desktop-rail-expand {margin-top:auto;border-top:1px solid var(--line);}
+body[data-view="workspace"] .generator-menu-toggle {display:flex;}
+body[data-view="workspace"] .titlebar-brand {padding-left:17px;}
+body[data-view="workspace"] :is(.editor-header,.npc-editor-heading,.item-clone-toolbar) {position:sticky;top:0;z-index:8;background:#1c1e1df5;}
+body[data-view="workspace"] .editor-save-bar {position:sticky;bottom:0;z-index:7;background:#1c1e1df5;border-top:1px solid var(--line);padding:8px 0;}
+body[data-view="workspace"] .editor-save-bar .primary-button {margin-top:5px;}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) .workspace-input {background:#151816;border-color:var(--line);color:var(--text);}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) .workspace-input:focus {border-color:var(--accent);box-shadow:0 0 0 1px #b4aa8940;}
+body[data-view="workspace"] .library-entry,body[data-view="workspace"] .creation-card,body[data-view="workspace"] .collection-row,body[data-view="workspace"] .advanced-panel {background:var(--elevated);border-color:var(--line);}
+body[data-view="workspace"] .library-entry:hover,body[data-view="workspace"] .library-entry.selected {background:#394134;border-color:#778363;}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) .secondary-button,body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) .new-button {background:var(--elevated);border-color:var(--line);color:var(--text);}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) .primary-button {background:var(--accent);border-color:#d0c6a7;color:#181a17;}
+body[data-view="workspace"] .editor-section,body[data-view="workspace"] .editor-header {border-color:var(--line);}
+body[data-view="workspace"] .editor-hint,body[data-view="workspace"] .library-empty {color:var(--muted);}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) :is(select,textarea,input:not([type="checkbox"]):not([type="radio"])) {color:var(--text);accent-color:var(--accent-dark);}
+body[data-view="workspace"] .generation-workspace:not([data-kind="raid"]) select option {background:var(--elevated);color:var(--text);}
+body[data-view="workspace"] :is(.toast,.advanced-panel,.stash-status-panel) {background:var(--elevated);border-color:var(--line);color:var(--text);}
+body[data-view="workspace"] .toast.error,body[data-view="workspace"] .editor-error {color:#e1b1a7;border-color:var(--error);background:#322521;}
+body[data-view="workspace"] .companion-banner[data-state="pending"] {border-color:var(--warning);background:#302b21;}
+body[data-view="workspace"] .companion-banner[data-state="error"] {border-color:var(--error);background:#302321;}
+body[data-view="workspace"] .status-light.connected {background:var(--success);}
+body[data-view="workspace"] :is(.npc-tab,.generator-sections button)[aria-selected="true"] {background:var(--accent-dark);border-color:#778363;color:var(--text);}
+body[data-view="workspace"] .stash-category[aria-pressed="true"],body[data-view="workspace"] .item-catalog-tabs button[aria-pressed="true"] {background:var(--accent-dark);border-color:#778363;color:var(--text);}
+body[data-view="workspace"] .bot-viewport,body[data-view="workspace"] .item-bundle-preview {background:#111412;}
+body[data-view="workspace"] .stash-viewport {scrollbar-color:#69725a #171a17;}
+body[data-view="workspace"] :is(.library,.generation-editor,.stash-viewport)::-webkit-scrollbar {width:10px;height:10px;}
+body[data-view="workspace"] :is(.library,.generation-editor,.stash-viewport)::-webkit-scrollbar-track {background:#171a17;}
+body[data-view="workspace"] :is(.library,.generation-editor,.stash-viewport)::-webkit-scrollbar-thumb {background:#535b40;border:2px solid #171a17;}
+body[data-view="workspace"] .workspace-content:has(.item-stash-browser)>.generation-editor {display:flex;flex-direction:column;overflow:hidden;padding:13px;}
+body[data-view="workspace"] .item-stash-browser {display:flex;flex-direction:column;flex:1;min-height:0;}
+body[data-view="workspace"] .item-stash-browser .stash-viewport {flex:1;min-height:120px;height:auto;}
+body[data-view="workspace"] .workspace-content.raid-workspace>.generation-editor {padding:0;overflow:auto;background:linear-gradient(115deg,#0d1518e8,#060c0fdc);border-color:#3c4649;}
+body[data-view="workspace"] .generation-workspace:is([data-generator="bots"],[data-kind="traders"],[data-kind="items"],[data-kind="raid"]) .workspace-content {display:block;}
+body[data-view="workspace"] .generation-workspace:is([data-generator="bots"],[data-kind="traders"],[data-kind="items"],[data-kind="raid"]) .workspace-content>.generation-editor {height:100%;}
+body[data-view="workspace"] .generation-workspace[data-kind="items"] .workspace-content>.generation-editor:has(.item-stash-browser) {height:100%;}
+/* Gallery views keep their full canvas; an open definition uses the persistent library. */
+body[data-view="workspace"] .generation-workspace .workspace-content[data-editor-open="true"] {display:grid!important;grid-template-columns:var(--library-width,220px) 6px minmax(0,1fr);}
+body[data-view="workspace"] .generation-workspace .workspace-content[data-editor-open="true"]>.library {display:block!important;position:static;width:auto;max-height:none;padding:13px 12px;border:1px solid var(--line);border-right:0;border-radius:0;background:#1c1e1dea;box-shadow:none;overflow-y:auto;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"]>.generation-editor {height:100%;min-width:0;overflow-y:auto;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"] .library-heading {position:sticky;top:-13px;z-index:2;padding:12px 0;background:#1c1e1d;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"] .library-entry {width:100%;}
+body[data-view="workspace"] .trader-editor-tabs {position:sticky;top:62px;z-index:7;display:flex;flex-wrap:wrap;gap:4px;padding:7px 0;background:#1c1e1df5;border-bottom:1px solid var(--line);}
+body[data-view="workspace"] .trader-editor-tab {min-height:34px;padding:7px 12px;border:1px solid var(--line);background:var(--elevated);color:var(--text);font-size:11px;cursor:pointer;}
+body[data-view="workspace"] .trader-editor-tab[aria-selected="true"] {background:var(--accent-dark);border-color:#778363;}
+body[data-view="workspace"] .trader-editor-tab:focus-visible {outline:2px solid var(--accent);outline-offset:1px;}
+body[data-view="workspace"] .trader-editor-panel {min-width:0;padding:14px 0 30px;}
+body[data-view="workspace"] .trader-editor-panel[hidden] {display:none;}
+body[data-view="workspace"] .trader-editor-panel>.editor-section {margin-bottom:12px;}
+body[data-view="workspace"] .trader-quest-search {width:min(100%,400px);margin:10px 0;}
+body[data-view="workspace"] .trader-quest-list {display:grid;gap:7px;max-width:680px;}
+body[data-view="workspace"] .trader-quest-entry {display:flex;align-items:center;gap:8px;padding:5px;border:1px solid var(--line);background:var(--elevated);color:var(--text);}
+body[data-view="workspace"] .trader-quest-entry:hover {border-color:var(--accent);background:#353b31;}
+body[data-view="workspace"] .trader-quest-open {flex:1;min-width:0;padding:8px;text-align:left;border:0;background:transparent;color:var(--text);cursor:pointer;}
+body[data-view="workspace"] .trader-quest-actions {display:flex;gap:5px;}
+body[data-view="workspace"] .trader-quest-actions button {white-space:nowrap;}
+body[data-view="workspace"] .trader-quest-entry[hidden] {display:none;}
+body[data-view="workspace"] .trader-quest-recovery {padding:10px 13px;margin-bottom:10px;border:1px solid var(--warning);background:#302b21;color:var(--text);}
+body[data-view="workspace"] .trader-quest-recovery h3 {margin:0 0 4px;font-size:13px;}
+body[data-view="workspace"] .trader-quest-recovery p {margin:0 0 8px;color:var(--muted);font-size:11px;}
+body[data-view="workspace"] .trader-quest-recovery button {margin:0 5px 5px 0;}
+body[data-view="workspace"] .library-divider {display:none;cursor:col-resize;background:#30362e;border-block:1px solid var(--line);touch-action:none;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"]>.library-divider {display:block;}
+body[data-view="workspace"] .library-divider:hover,body[data-view="workspace"] .library-divider:focus-visible {background:var(--accent);outline:none;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"] .library-heading {display:flex;align-items:center;gap:5px;}
+body[data-view="workspace"] #reset-workspace-layout {display:none;margin-left:auto;min-width:24px;height:24px;padding:0 4px;border:1px solid var(--line);background:var(--elevated);color:var(--muted);cursor:pointer;}
+body[data-view="workspace"] .workspace-content[data-editor-open="true"] #reset-workspace-layout {display:block;}
+body[data-view="workspace"] #reset-workspace-layout:hover {color:var(--text);border-color:var(--accent);}
+@media(max-width:1300px){body[data-view="workspace"] .generation-workspace .workspace-content[data-editor-open="true"] {grid-template-columns:var(--library-width,175px) 6px minmax(0,1fr);}}
+body[data-view="workspace"] .npc-gallery-card,body[data-view="workspace"] .trader-gallery-card {background:var(--elevated);border-color:var(--line);color:var(--text);}
+body[data-view="workspace"] .npc-gallery-card:hover,body[data-view="workspace"] .trader-gallery-card:hover {background:#343a31;border-color:var(--accent);}
+body[data-view="workspace"] .npc-gallery-art,body[data-view="workspace"] .trader-gallery-art {background:#171a17;border-color:var(--line);}
+body[data-view="workspace"] .stash-category {background:var(--elevated);border-color:var(--line);color:var(--text);}
+body[data-view="workspace"] .stash-category:hover {background:#343a31;border-color:var(--accent);}
+body[data-view="workspace"] .stash-viewport {border-color:var(--line);background:#151816;}
+@media(max-width:1100px){body[data-view="workspace"] .workspace-content {grid-template-columns:175px minmax(0,1fr);}body[data-view="workspace"] .generation-workspace {padding:0 10px;}body[data-view="workspace"] .breadcrumb {margin:0 10px;}}
+@media(max-width:750px){body[data-view="workspace"] .workspace-home-grid {grid-template-columns:1fr;}}
+
+/* Approved handoff backdrops stay behind the existing interactive workspaces. */
+body[data-view="workspace"] main {background:linear-gradient(90deg,#101110d9,#101110a8),url('assets/backdrops/home.png') center/cover no-repeat;}
+body[data-view="workspace"] main:has(.generation-workspace[data-generator="bots"]:not([hidden])) {background-image:linear-gradient(90deg,#101110e6,#101110b6),url('assets/backdrops/characters.png');}
+body[data-view="workspace"] main:has(.generation-workspace[data-generator="items"]:not([hidden])) {background-image:linear-gradient(90deg,#101110e6,#101110b6),url('assets/backdrops/items.png');}
+body[data-view="workspace"] main:has(.generation-workspace[data-generator="traders"]:not([hidden])) {background-image:linear-gradient(90deg,#101110e0,#101110a8),url('assets/backdrops/trader-handoff.png');background-size:cover;background-position:center;}
+body[data-view="workspace"] main:has(.generation-workspace[data-generator="raid"]:not([hidden])) {background-image:linear-gradient(90deg,#101110e6,#101110b6),url('assets/backdrops/raid.png');}
+body[data-view="workspace"] .workspace-home {display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+body[data-view="workspace"] .workspace-home-grid {width:min(100%,1060px);}
+body[data-view="workspace"] .workspace-home-grid button {min-height:150px;background:#272a26dc;transition:transform .16s,border-color .16s,background .16s;}
+body[data-view="workspace"] .workspace-home-grid button:hover {transform:translateY(-2px);}
+body[data-view="workspace"] .workspace-home .picker-home {margin-top:24px;padding:10px 22px;color:var(--text);}
+.trader-offer-choice {display:flex;align-items:center;gap:12px;min-width:0;padding:8px;border:1px solid var(--line);background:#171a17;}
+.trader-offer-image {width:58px;height:58px;object-fit:contain;background:#202723;}
+.trader-offer-image[hidden] {display:none;}
+.trader-offer-identity {display:flex;flex:1;min-width:0;flex-direction:column;gap:4px;}
+.trader-offer-identity strong {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-size:12px;}
+.trader-offer-identity small {color:var(--muted);font-size:10px;overflow-wrap:anywhere;}
+.trader-item-dialog {width:min(900px,calc(100vw - 80px));max-height:min(760px,calc(100vh - 80px));padding:18px;background:#1c1e1d;color:var(--text);border:1px solid #7c8569;box-shadow:0 24px 80px #000b;}
+.trader-item-dialog::backdrop {background:#080a08c9;}
+.trader-item-dialog-heading {display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px;}
+.trader-item-dialog-heading h3 {margin:0;font-size:17px;}
+.trader-item-dialog>.workspace-input {width:100%;margin-bottom:12px;}
+.trader-item-results {display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;max-height:560px;overflow:auto;}
+.trader-item-result {display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:8px;background:#272a26;color:var(--text);border:1px solid var(--line);cursor:pointer;text-align:center;}
+.trader-item-result:hover,.trader-item-result:focus-visible {border-color:#b4aa89;background:#394134;}
+.trader-item-result img {width:96px;height:72px;object-fit:contain;}
+.trader-item-result img[hidden] {display:none;}
+.trader-item-result span {font-size:11px;overflow-wrap:anywhere;}
+.trader-item-result small {font-size:8px;color:var(--muted);overflow-wrap:anywhere;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header {align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0 18px;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header h2 {font:600 clamp(27px,3vw,42px) 'Bahnschrift Condensed','Arial Narrow',sans-serif;letter-spacing:.01em;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .eyebrow {color:var(--success);}
+body[data-view="workspace"] .trader-workspace-editor .trader-editor-tabs {position:sticky;top:62px;gap:8px;padding:12px 0;background:#1c1e1dfa;}
+body[data-view="workspace"] .trader-workspace-editor .trader-editor-tab {min-height:42px;padding:9px 17px;border-radius:5px;font-size:13px;}
+body[data-view="workspace"] .trader-workspace-editor .trader-editor-tab.active {background:var(--accent-dark);border-color:#778363;color:var(--text);}
+body[data-view="workspace"] .trader-workspace-editor .trader-editor-tab:not(.active) {background:var(--elevated);border-color:var(--line);}
+body[data-view="workspace"] .trader-general-grid {display:grid;grid-template-columns:minmax(0,1.35fr) minmax(290px,.9fr);gap:16px;align-items:start;}
+body[data-view="workspace"] .trader-general-grid .editor-section {margin:0;padding:20px;border:1px solid var(--line);border-radius:9px;background:#272a26e8;}
+body[data-view="workspace"] .trader-general-grid .editor-section h3 {font-size:20px;font-weight:650;color:var(--text);}
+body[data-view="workspace"] .trader-general-aside {display:grid;gap:16px;}
+body[data-view="workspace"] .trader-identity-section {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;}
+body[data-view="workspace"] .trader-identity-section>h3,body[data-view="workspace"] .trader-identity-section>#edit-description,body[data-view="workspace"] .trader-identity-section>.editor-field:has(#edit-description) {grid-column:1/-1;}
+body[data-view="workspace"] .trader-identity-section>.permanent-id {display:flex;align-items:center;min-height:42px;margin:0 0 14px;padding:8px 10px;background:#141815;border:1px solid var(--line);font-size:10px;}
+body[data-view="workspace"] .trader-settings-section .field-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+body[data-view="workspace"] .trader-workspace-editor .editor-save-bar {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;}
+body[data-view="workspace"] .trader-workspace-editor .editor-save-bar .primary-button {width:auto;min-width:170px;margin:0;}
+@media(max-width:1050px){body[data-view="workspace"] .trader-general-grid{grid-template-columns:1fr;}body[data-view="workspace"] .trader-identity-section{grid-template-columns:1fr 1fr;}}
+@media(max-width:650px){body[data-view="workspace"] .trader-identity-section{grid-template-columns:1fr;}body[data-view="workspace"] .trader-workspace-editor .editor-save-bar{flex-direction:column;align-items:stretch;}}
+
+/* The approved trader editor is a full workspace. Its library is reached through
+   the existing Trader library action in the editor header. */
+body[data-view="workspace"] .generation-workspace[data-kind="traders"]:has(.trader-workspace-editor)>.workspace-heading {display:none;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"]:has(.trader-workspace-editor) .companion-banner {margin:5px 0;padding:5px 10px;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"]:has(.trader-workspace-editor) .companion-banner p {display:none;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content[data-editor-open="true"]:has(.trader-workspace-editor) {display:block!important;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content[data-editor-open="true"]:has(.trader-workspace-editor)>.library,
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content[data-editor-open="true"]:has(.trader-workspace-editor)>.library-divider {display:none!important;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content[data-editor-open="true"]:has(.trader-workspace-editor)>.generation-editor {width:100%;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"]>.workspace-heading,
+body[data-view="workspace"] .generation-workspace[data-kind="traders"]>#trader-sections {display:none!important;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content>.generation-editor {padding:0;border:0;background:transparent;}
+body[data-view="workspace"] .generation-workspace[data-kind="traders"] .workspace-content>.generation-editor:has(.trader-workspace-editor) {padding:16px;border:1px solid var(--line);background:#1c1e1dad;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px 14px;padding:7px 0 14px;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .trader-browser-back {grid-column:1;grid-row:1;justify-self:start;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .trader-delete {grid-column:3;grid-row:1;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .editor-title {grid-column:1;grid-row:2;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .draft-state {grid-column:2;grid-row:2;}
+body[data-view="workspace"] .trader-workspace-editor .editor-header .edit-actions {grid-column:3;grid-row:2;}
+body[data-view="workspace"] .trader-workspace-editor .trader-editor-tabs {top:137px;}
+.trader-loyalty-tiers {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:16px;}
+.trader-loyalty-tier {padding:17px;border:1px solid var(--line);background:#272a26e8;}
+.trader-loyalty-tier strong {color:var(--text);font-size:15px;}
+.trader-loyalty-tier dl {display:grid;grid-template-columns:1fr auto;gap:10px;margin:17px 0 0;color:var(--muted);font-size:12px;}
+.trader-loyalty-tier dd {margin:0;color:var(--text);font-variant-numeric:tabular-nums;}
+.trader-assortment {position:relative;min-height:350px;padding:4px 0 20px;}
+.trader-assortment>h3 {margin:12px 0 3px;font-size:24px;}
+.trader-assortment>.editor-hint {margin:0 165px 17px 0;}
+.trader-add-offer {position:absolute;right:0;top:8px;width:auto!important;min-width:145px;padding:11px 16px!important;}
+.trader-assortment-layout {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(270px,.95fr);gap:13px;align-items:start;}
+.trader-assortment-list,.trader-assortment-detail {min-width:0;min-height:300px;padding:14px;border:1px solid var(--line);border-radius:8px;background:#272a26df;}
+.trader-assortment-layout h4 {margin:0 0 13px;font-size:18px;color:var(--text);}
+.trader-offer-filter {width:100%;min-height:34px;margin-bottom:11px;}
+.trader-offer-index-head,.trader-offer-index-row {display:grid;grid-template-columns:minmax(0,1fr) 50px 115px 53px;gap:8px;align-items:center;width:100%;min-height:39px;padding:7px 8px;text-align:left;}
+.trader-offer-index-head {min-height:27px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.05em;}
+.trader-offer-index-row {margin-bottom:5px;border:1px solid transparent;border-radius:4px;background:#1f2620;color:var(--text);cursor:pointer;font-size:11px;}
+.trader-offer-index-row:hover,.trader-offer-index-row:focus-visible {background:#354133;border-color:#778363;}
+.trader-offer-index-row[aria-selected="true"] {background:#45533f;border-color:#778363;}
+.trader-offer-index-row[hidden],.trader-offer-list>.collection-row[hidden] {display:none;}
+.trader-offer-index-row span {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.trader-assortment-detail .trader-offer-choice {margin-bottom:9px;}
+.trader-assortment-detail .collection-row {margin:0;padding:0;border:0;background:transparent;}
+.trader-assortment-detail .row-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.trader-assortment-detail .trader-offer-choice,.trader-assortment-detail .picker-field {grid-column:1/-1;}
+.trader-assortment-detail .remove-row {position:static;display:block;width:100%;margin-top:10px;padding:7px 10px;border:1px solid #7b4841;background:#30221f;color:var(--error);font-size:11px;text-align:center;}
+@media(max-width:950px){.trader-assortment-layout{grid-template-columns:1fr}.trader-assortment-list,.trader-assortment-detail{min-height:0}}
+@media(max-width:540px){.trader-offer-index-head,.trader-offer-index-row{grid-template-columns:minmax(0,1fr) 35px 75px 40px;gap:3px;font-size:9px}.trader-assortment>.editor-hint{margin-right:0}.trader-add-offer{position:static;margin:8px 0 12px}}
+@media(max-width:850px){body[data-view="workspace"] .trader-workspace-editor .editor-header {grid-template-columns:minmax(0,1fr) auto;}body[data-view="workspace"] .trader-workspace-editor .editor-header .trader-delete {grid-column:2;}body[data-view="workspace"] .trader-workspace-editor .editor-header .draft-state {grid-column:2;}body[data-view="workspace"] .trader-workspace-editor .editor-header .edit-actions {grid-column:1/-1;grid-row:3;}body[data-view="workspace"] .trader-workspace-editor .trader-editor-tabs {top:170px;}}
+body[data-view="workspace"] .editor-field-error {margin:5px 0 0;color:var(--error,#b96d60);font-size:12px;}
+body[data-view="workspace"] .workspace-input[aria-invalid="true"] {border-color:var(--error,#b96d60);}
+
+/* Quest Builder uses the same four saved sections as before, presented as the
+   approved navigable step layout. */
+body[data-view="workspace"] .generation-workspace[data-kind="quests"]:has(.quest-workspace-editor)>.workspace-heading {display:none;}
+body[data-view="workspace"] .generation-workspace[data-kind="quests"]:has(.quest-workspace-editor) .companion-banner {margin:5px 0;padding:5px 10px;}
+body[data-view="workspace"] .generation-workspace[data-kind="quests"]:has(.quest-workspace-editor) .companion-banner p {display:none;}
+body[data-view="workspace"] .generation-workspace[data-kind="quests"] .workspace-content[data-editor-open="true"]:has(.quest-workspace-editor) {display:block!important;}
+body[data-view="workspace"] .generation-workspace[data-kind="quests"] .workspace-content[data-editor-open="true"]:has(.quest-workspace-editor)>.library,
+body[data-view="workspace"] .generation-workspace[data-kind="quests"] .workspace-content[data-editor-open="true"]:has(.quest-workspace-editor)>.library-divider {display:none!important;}
+body[data-view="workspace"] .generation-workspace[data-kind="quests"] .workspace-content[data-editor-open="true"]:has(.quest-workspace-editor)>.generation-editor {width:100%;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding:13px 17px;background:#283628;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header .editor-title {grid-column:1;grid-row:1/3;min-width:0;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header .draft-state {grid-column:2;grid-row:1;justify-self:end;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header .edit-actions {grid-column:2;grid-row:2;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header>button {grid-column:1/-1;justify-self:start;}
+body[data-view="workspace"] .quest-workspace-editor .editor-header h2 {font:600 clamp(27px,3vw,42px) 'Bahnschrift Condensed','Arial Narrow',sans-serif;}
+body[data-view="workspace"] .quest-step-layout {display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);gap:22px;padding:18px 0;}
+body[data-view="workspace"] .quest-step-navigation {display:flex;flex-direction:column;gap:6px;align-self:start;padding:15px;border:1px solid var(--line);background:#181d19;}
+body[data-view="workspace"] .quest-step-navigation>strong {margin-bottom:8px;color:var(--muted);font-size:12px;letter-spacing:.08em;}
+body[data-view="workspace"] .quest-step-button {display:flex;align-items:flex-start;gap:12px;width:100%;padding:13px 10px;text-align:left;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;}
+body[data-view="workspace"] .quest-step-button:hover {background:#30392e;}
+body[data-view="workspace"] .quest-step-button[aria-current="step"] {background:#37422f;border-color:#9c8c61;}
+body[data-view="workspace"] .quest-step-number {color:#c5a36a;font-weight:700;font-size:13px;}
+body[data-view="workspace"] .quest-step-label {display:flex;flex-direction:column;gap:4px;}
+body[data-view="workspace"] .quest-step-label strong {font-size:13px;}
+body[data-view="workspace"] .quest-step-label small {color:var(--muted);font-size:11px;line-height:1.35;}
+body[data-view="workspace"] .quest-step-content {min-width:0;}
+body[data-view="workspace"] .quest-step-panel[hidden] {display:none;}
+body[data-view="workspace"] .quest-step-panel>.editor-section {margin:0;padding:14px 16px 20px;border:1px solid var(--line);background:#222820;}
+body[data-view="workspace"] .quest-step-panel>.editor-section h3 {font-size:21px;color:var(--text);}
+body[data-view="workspace"] .quest-step-next {display:block;margin:14px 0 0 auto;min-width:180px;}
+body[data-view="workspace"] .quest-workspace-editor .editor-save-bar {display:flex;align-items:center;justify-content:space-between;gap:16px;}
+body[data-view="workspace"] .quest-workspace-editor .editor-save-bar .primary-button {width:auto;min-width:180px;margin:0;}
+@media(max-width:780px){body[data-view="workspace"] .quest-step-layout{grid-template-columns:1fr;}body[data-view="workspace"] .quest-step-navigation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}body[data-view="workspace"] .quest-step-navigation>strong{grid-column:1/-1;}}

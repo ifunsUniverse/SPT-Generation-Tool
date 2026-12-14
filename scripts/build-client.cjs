@@ -1,0 +1,10 @@
+const {spawnSync}=require('node:child_process'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const args=['build',path.join(root,'client','SPT.Generation.Client.csproj'),'-c','Release','--nologo'];
+if(process.env.SPT_PUBLIC_RELEASE==='1')args.push('-p:SptForgeRelease=true');
+if(process.env.SPT_GAME_ROOT)args.push('-p:GameRoot='+process.env.SPT_GAME_ROOT);
+const result=spawnSync('dotnet',args,{stdio:'inherit',windowsHide:true});
+if(result.status!==0)process.exit(result.status||1);
+const output=process.env.SPT_COMPANION_OUT||path.join(root,'server-dist');
+fs.mkdirSync(output,{recursive:true});
+fs.copyFileSync(path.join(root,'client','bin','Release','netstandard2.1','SPT.Generation.Client.dll'),path.join(output,'SPT.Generation.Client.dll'));

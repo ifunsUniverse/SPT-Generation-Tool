@@ -1,0 +1,37 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs/promises');
+const path=require('node:path');
+const {contentFixture,BANDAGE}=require('./content-fixtures.cjs');
+const {createAppearanceService}=require('../electron/services/appearance.cjs');
+
+test('older texture projects are copied into each saved item folder without deleting their originals',async()=>{
+  const fixture=await contentFixture();await fixture.service.install();
+  const draft=(await fixture.service.draft('items')).definition;
+  Object.assign(draft,{name:'My bandage',shortName:'Bandage',description:'',price:1000,cloneFrom:BANDAGE});
+  const saved=await fixture.service.save({kind:'items',definition:draft,expectedDocumentRevision:0});
+  const cache=path.join(fixture.root,'appearance-cache'),legacy=path.join(fixture.root,'legacy-textures');
+  const id='12345678-1234-1234-1234-123456789012';
+  await fs.mkdir(path.join(legacy,'Textures','diffuse','Edit'),{recursive:true});
+  await fs.mkdir(path.join(legacy,'Textures','diffuse','Original'),{recursive:true});
+  await fs.mkdir(path.join(legacy,'GameModel','Original','Bundles'),{recursive:true});
+  await fs.writeFile(path.join(legacy,'project.json'),JSON.stringify({itemId:saved.definition.id}));
+  await fs.writeFile(path.join(legacy,'Textures','diffuse','Edit','color.png'),'original');
+  await fs.writeFile(path.join(legacy,'Textures','diffuse','Original','color.png'),'original');
+  const originalBundle=path.join(legacy,'GameModel','Original','Bundles','0');
+  await fs.writeFile(originalBundle,'bundle');
+  await fs.mkdir(path.join(legacy,'SPT-Appearance-unrelated'));await fs.writeFile(path.join(legacy,'SPT-Appearance-unrelated','other.txt'),'skip');
+  await fs.mkdir(cache,{recursive:true});
+  await fs.writeFile(path.join(cache,'project-'+id+'.json'),JSON.stringify({id,itemId:BANDAGE,itemIdentity:saved.definition.id,folder:legacy,baseAsset:null,source:{rootKey:'source.bundle',files:[{key:'source.bundle',file:originalBundle,dependencyKeys:[]}]},textures:[{kind:'diffuse',name:'color.png'}]}));
+  const appearance=createAppearanceService(fixture.settings,null,cache,'unused');
+  const result=await appearance.organizeExisting();
+  assert.equal(result.folders,1);assert.equal(result.projects,1);assert.deepEqual(result.skipped,[]);
+  const moved=await appearance.project(id);
+  assert.match(moved.folder,/CustomItems/);
+  assert.equal(await fs.readFile(path.join(moved.folder,'Textures','diffuse','Edit','color.png'),'utf8'),'original');
+  assert.equal(await fs.readFile(path.join(legacy,'Textures','diffuse','Edit','color.png'),'utf8'),'original');
+  const receipt=JSON.parse(await fs.readFile(path.join(cache,'project-'+id+'.json'),'utf8'));
+  assert.equal(receipt.source.files[0].file,path.join(moved.folder,'GameModel','Original','Bundles','0'));
+  await assert.rejects(fs.stat(path.join(moved.folder,'SPT-Appearance-unrelated')),/ENOENT/);
+  assert.equal(JSON.parse(await fs.readFile(path.join(path.dirname(path.dirname(moved.folder)),'item-info.json'))).id,saved.definition.id);
+});

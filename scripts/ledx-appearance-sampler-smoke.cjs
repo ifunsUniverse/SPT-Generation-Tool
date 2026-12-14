@@ -1,0 +1,42 @@
+const {_electron:electron}=require('playwright'),fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+const {execFile}=require('node:child_process'),{promisify}=require('node:util'),run=promisify(execFile);
+const {contentFixture,write}=require('../tests/content-fixtures.cjs');
+const id='5c0530ee86f774697952d952',live='E:/SPT 4.1.X',root=path.resolve('.test-output/ledx-stretch');
+const json=async p=>JSON.parse(await fs.readFile(p,'utf8'));
+(async()=>{
+ await fs.mkdir(root,{recursive:true});
+ const f=await contentFixture(true),tf=path.join(f.db,'templates/items.json'),hf=path.join(f.db,'templates/handbook.json');
+ const original=await json(path.join(live,'SPT_Runtime/SPT_Data/database/templates/items.json')),t=await json(tf),h=await json(hf);
+ for(let n=id;n&&original[n]&&!t[n];n=original[n]._parent)t[n]=original[n];
+ h.Items.push({Id:id,ParentId:'54009119af1c881c07000029',Price:40000});await write(tf,t);await write(hf,h);
+ const streaming=path.join(f.server,'EscapeFromTarkov_Data/StreamingAssets');await fs.mkdir(streaming,{recursive:true});
+ await fs.symlink(path.join(live,'EscapeFromTarkov_Data/StreamingAssets/Windows'),path.join(streaming,'Windows'),'junction');
+ await f.service.install();const baseline=await fs.readFile(tf),doc=path.join(f.modPath,'content','generations.json');
+ const env={...process.env,SPT_GEN_TEST_DATA:path.join(f.root,'settings'),SPT_GEN_TEST_HIDDEN:'1'};delete env.ELECTRON_RUN_AS_NODE;
+ const app=await electron.launch({args:['.'],env});
+ try{
+ const page=await app.firstWindow();page.setDefaultTimeout(60000);const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.waitForFunction(()=>document.body?.dataset.ready==='true');await page.locator('#maximize').click();
+ await page.locator('[data-home-kind="items"]').click();await page.locator('#item-catalog-search').fill(id);
+ await page.locator('[data-catalog-item="'+id+'"]').click();await page.getByRole('button',{name:'Clone this item',exact:true}).click();
+ await page.locator('#edit-name').fill('LEDX sampler repair test');await page.locator('#item-tab-appearance').click();
+ await page.waitForFunction(()=>document.querySelector('#item-bundle-preview')?.dataset.loaded==='true');
+ const preview=page.locator('#item-bundle-preview');await preview.screenshot({path:path.join(root,'LEDX native.png')});
+ await app.evaluate(({shell})=>{shell.openPath=async ()=>' ';});
+ await page.locator('#export-item-diffuse').click();
+ const p=page.locator('#appearance-project-path');await page.waitForFunction(()=>document.querySelector('#appearance-project-path')?.textContent.includes('Projects'));
+ const folder=await p.innerText();assert.ok(folder.startsWith(f.root),'Only the disposable texture project can be edited');
+ const edits=path.join(folder,'Textures','diffuse','Edit');const file=path.join(edits,(await fs.readdir(edits)).find(s=>s.endsWith('.png')));
+ await run('python',['-c','from PIL import Image; import sys; p=sys.argv[1]; im=Image.open(p).convert("RGBA"); r,g,b,a=im.split(); Image.merge("RGBA",(b,r,g,a)).save(p)',file],{windowsHide:true,timeout:15000});
+ await page.locator('#import-item-recolor').click();await page.locator('#use-item-bundle').waitFor();await page.waitForFunction(()=>document.querySelector('#item-bundle-preview')?.dataset.loaded==='true');
+ await preview.screenshot({path:path.join(root,'LEDX test recolor.png')});
+ assert.equal((await json(doc)).items.length,0,'Preview must not save to SPT');
+ assert.deepEqual(await fs.readFile(tf),baseline);assert.deepEqual(errors,[]);
+ const appearance=require('../electron/services/appearance.cjs');
+ const load=appearance.createAppearanceService({load:async()=>({directory:live})},null,path.join(root,'native-preview'),path.resolve('model-reader-dist/model-reader/model-reader.exe'));
+ const native=await load.preview(id),m=native.preview.meshes[0],buf=Buffer.from(m.uv,'base64');
+ assert.deepEqual(m.materials[0].sampling.wrap,[0,0]);
+ assert.ok(Array.from({length:buf.length/8},(_,i)=>buf.readFloatLE(i*8)).some(u=>u>1.5));
+ console.log('PASS: native LEDX uses repeat beyond 1.5 U; actual Item Workshop loaded a recolor without changing mesh structure or saving.');
+ }finally{await app.evaluate(({app})=>app.exit(0)).catch(()=>{});await app.close().catch(()=>{});}
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,129 @@
+/* Tarkov-inspired workshop chrome. Inventory geometry comes from the installed SPT database. */
+:root {--bg:#080d10;--panel:#101719;--line:#3e4647;--text:#c9c9bd;--muted:#929a99;--faint:#5e686a;--accent:#b7ab89;--accent-dark:#91866a;--mono:'Bahnschrift SemiCondensed','Arial Narrow','Consolas',monospace;}
+body {background:radial-gradient(ellipse at 75% 5%,#1c30373b,transparent 55%),linear-gradient(130deg,#080c0e,#10191b 50%,#05090b);font-family:'Bahnschrift SemiCondensed','Arial Narrow','Segoe UI',sans-serif;color:var(--text);}
+body:before {content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(110deg,#ffffff02 0 1px,transparent 1px 4px);}
+button,input,select,textarea {font-family:inherit;}
+button {border-radius:0!important;}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:1px solid #d2c6a5;outline-offset:2px;}
+main {background:radial-gradient(ellipse at 80% 10%,#41616b12,transparent 50%);}
+.titlebar {background:linear-gradient(#151d20,#080e11);border-color:#414a4c;height:42px;}
+.titlebar-brand {font:12px var(--mono);letter-spacing:2px;color:#c5bfac;}
+.titlebar-brand .icon {color:#c4b68c;}
+.build-tag {background:#171e20;border-color:#485052;color:#a59d86;border-radius:0;}
+.generator-menu-toggle {color:#a9b3b5;border-color:#3a4548;}
+.generator-menu-toggle:hover,.generator-menu-toggle[aria-expanded="true"] {background:#333b3c;color:#e1dbca;}
+.window-controls button {color:#a3aba9;}
+.window-controls button:hover {background:#30393b;}
+.breadcrumb {height:43px;color:#949e9e;}
+.breadcrumb>span:first-child,.iteration,.breadcrumb-slash {color:#727f81;}
+.native-workspace-nav {display:none;margin:0 38px 18px;border-top:1px solid #3f494b;border-bottom:1px solid #3f494b;background:#050a0dad;}
+body[data-view="workspace"] .native-workspace-nav {display:flex;}
+.native-workspace-nav button {background:none;color:#969f9e;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;border:0;border-right:1px solid #333d40;min-width:170px;padding:13px 20px;}
+.native-workspace-nav button:hover {color:#e9e4d4;background:#293236;}
+.native-workspace-nav button[aria-current="page"] {color:#111515;background:#b9b5a4;box-shadow:inset 0 -3px #e2d4ad;}
+.generator-drawer {background:linear-gradient(120deg,#141e21,#070d10);border-color:#586264;box-shadow:20px 0 65px #000a;}
+.drawer-heading h2,.drawer-eyebrow,.drawer-tip,.drawer-home,.drawer-status {color:#acb3af;}
+.generator-link.workspace-nav {background:#111b1e;border-color:#404c4e;color:#aab1ac;}
+.generator-link.workspace-nav.active,.generator-link.workspace-nav:hover:not(:disabled) {background:#303a3c;border-color:#9c977f;color:#ded8c2;}
+.generator-link-icon,.drawer-close {background:#171f21;border-color:#4b5759;color:#bbb6a1;border-radius:0;}
+.drawer-bottom {border-color:#3a4648;}
+.generation-workspace {margin-top:0;}
+.generation-workspace[data-bot-page="identity"] .workspace-heading {display:none;}
+.generation-workspace[data-bot-page="identity"] .npc-editor-heading .eyebrow {display:none;}
+.equipment-layout {--equipment-height:clamp(520px,calc(100vh - 380px),900px);}
+.workspace-heading {margin-bottom:15px;}
+.workspace-heading h2,.npc-editor-heading h2 {font-family:'Bahnschrift Condensed','Arial Narrow',sans-serif;font-size:29px;font-weight:500;letter-spacing:.5px;color:#d9d8cb;text-transform:uppercase;}
+.workspace-heading p,.dashboard-intro p,.intro-description {color:#899596;}
+.eyebrow,.workspace-eyebrow,.entry-type,.creation-action {color:#aaa088;letter-spacing:1.5px;}
+.generation-editor {background:linear-gradient(115deg,#0d1518e8,#060c0fdc);border-color:#3c4649;border-radius:0;padding:22px;box-shadow:0 12px 35px #0004;}
+.library {border-color:#3d484b;}
+.library-heading,.library-scope,.library-total,.library-empty,.entry-revision {color:#909a99;}
+.library-entry,.creation-card,.collection-row,.advanced-panel {background:#101a1d;border-color:#3c494c;border-radius:0;}
+.library-entry strong,.creation-card h3,.editor-section h3 {color:#cac9bc;}
+.library-entry:hover,.library-entry.selected,.creation-card:hover {background:#263236;border-color:#a59e83;}
+.new-button,.secondary-button,.equipment-action,.equipment-load-more,.equipment-destination,.gun-destination,.gun-step,.gun-attachment-slot,.drawer-home,.change-button {background:linear-gradient(#293235,#141e21);border-color:#4e5a5c;color:#bfc4bb;box-shadow:inset 0 1px #ffffff08;}
+.new-button:hover,.secondary-button:hover,.equipment-action:hover,.gun-attachment-slot:hover,.change-button:hover {background:#3a4547;border-color:#b0aa91;color:#e3e0d0;}
+.primary-button {background:linear-gradient(#c6c1ab,#a6a18c);color:#161b1b;border-color:#ddd6be;text-transform:uppercase;font-size:12px;letter-spacing:1px;box-shadow:0 2px 8px #0006;}
+.primary-button:hover {background:linear-gradient(#ddd5bb,#bbb39c);}
+.primary-button:disabled {background:#3b4140;color:#777e76;border-color:#515950;}
+.workspace-input,.path-input,.directory-input,.source-properties {background:#050d10;border-color:#475356;color:#c5c8bc;border-radius:0;}
+.workspace-input:focus,.path-input:focus {border-color:#c1b58e;box-shadow:0 0 0 1px #c2b48644;}
+.workspace-input::placeholder {color:#657376;}
+.workspace-input option {background:#111c20;color:#c5c8bc;}
+.editor-field label,.editor-section>label,.editor-hint,.permanent-id,.draft-state,.map-options label,.npc-identity-extra summary {color:#8e9b9c;}
+.editor-section,.editor-header,.npc-identity-extra {border-color:#3c484b;}
+.npc-tabs {gap:0;border-color:#536063;padding-bottom:0;}
+.npc-tab {padding:10px 18px;background:#0a1114;border:1px solid #374347;border-bottom:0;color:#9aa5a5;text-transform:uppercase;letter-spacing:1px;}
+.npc-tab:hover {background:#2b3538;color:#d7d7ca;}
+.npc-tab[aria-selected="true"] {background:linear-gradient(#b9b6a5,#979a8d);color:#0d1618;border-color:#c7c5b5;box-shadow:inset 0 2px #e3dac1;}
+.npc-editor-heading .eyebrow {color:#8d8d78;}
+.npc-live-panel {background:#080e10;border-radius:0;}
+.bot-preview,.bot-browser {background:#0b1417;border-color:#424e51;border-radius:0;}
+.bot-preview-top {background:linear-gradient(#293236,#121c20);border-color:#435054;color:#a6b2b1;}
+.bot-viewport {background:radial-gradient(ellipse at 50% 50%,#31464d42,#040a0e 75%);}
+.bot-role-watermark {color:#77818418;}
+.bot-source-details {background:#101a1c;color:#b0b9ad;border-color:#3e4d4f;}
+.bot-source-intro p,.bot-preview-note,.bot-preview-warning,.bot-selected-heading small,.bot-type-monogram,.bot-source-label small,.bot-catalog-footnote,.bot-preload-state {color:#929f9e;}
+.bot-type-pill,.wardrobe-part,.equipment-filter {background:#111c20;border-color:#425255;color:#96a5a5;border-radius:0;}
+.bot-type-pill[aria-pressed="true"],.wardrobe-part[aria-pressed="true"],.equipment-filter[aria-pressed="true"] {background:#b1ae99;color:#101a1d;border-color:#d0c9b1;}
+.bot-source-option {background:#0b1417;border-color:transparent;color:#bec6b8;}
+.bot-source-option:hover,.bot-source-option[aria-pressed="true"] {background:#293a3e;border-color:#a89c76;box-shadow:inset 3px 0 #b1a17a;}
+.bot-type-monogram {background:#172327;border-color:#46585d;border-radius:0;}
+.bot-view-controls,.bot-motion-controls {background:#0a1419eb;border-color:#4b5d62;border-radius:0;color:#c3c9ba;}
+.bot-view-controls button,.bot-motion-controls button,.bot-motion-controls select {color:#bdc6bb;background:#0b1519;border-color:#3f5056;}
+.equipment-loadout,.equipment-browser {background:#050c0fc4;border-color:#38474d;border-radius:0;}
+.equipment-panel-heading {background:linear-gradient(#232f34,#101b20);border-color:#47555a;}
+.equipment-panel-heading h3 {font-size:17px;font-weight:500;text-transform:uppercase;color:#bbc5c5;letter-spacing:.7px;}
+.equipment-panel-heading .eyebrow,.equipment-catalog-count {color:#7f9194;}
+.equipment-browser-tabs,.equipment-pool-panel,.equipment-inspector,.gun-footer,.gun-steps {background:#0b1519;border-color:#39494f;}
+.equipment-browser-tab,.gun-step,.gun-destination {color:#9babad;background:#0c171c;border-color:#42535a;}
+.equipment-browser-tab[aria-selected="true"],.gun-step[aria-current="step"],.gun-destination[aria-pressed="true"] {background:#aaa994;border-color:#d0c6a5;color:#10191b;}
+.equipment-item-scroll {background:repeating-linear-gradient(0deg,transparent 0 55px,#51636b22 55px 56px),repeating-linear-gradient(90deg,transparent 0 55px,#51636b22 55px 56px),#050b0e;}
+.equipment-item-tile {background:radial-gradient(ellipse,#25343e99,#0d1b2499);border-color:#4a5a61;}
+.equipment-item-tile:hover,.equipment-item-tile[aria-pressed="true"] {border-color:#bab18e;box-shadow:inset 0 0 0 1px #ada07c;}
+.equipment-action:disabled {opacity:.4;}
+.equipment-preview-toggle {background:#16262d;border-color:#53646b;color:#bac7c4;}
+.equipment-preview-toggle:before {background:radial-gradient(circle at 18px 6px,#e0dac3 4px,transparent 5px),#7f8068;}
+.equipment-preview-toggle[aria-checked="false"]:before {background:radial-gradient(circle at 6px 6px,#9aa9a9 4px,transparent 5px),#35474e;}
+.equipment-toolbar>span,.equipment-instructions,.equipment-pool-panel p,.equipment-preview-note,.equipment-inspector-note,.equipment-item-details,.equipment-feedback {color:#8fa0a3;}
+.equipment-destination.active {background:#3c4b4c;color:#dfd9c2;}
+.gun-base-banner,.gun-item-card,.wardrobe-summary,.wardrobe-option {background:linear-gradient(120deg,#15262c,#0a151b);border-color:#43575e;border-radius:0;color:#bcc7c3;}
+.gun-item-card:hover,.wardrobe-option:hover,.wardrobe-option[aria-pressed="true"] {background:#30464b;border-color:#b5ab8c;}
+.gun-attachment-slot {border-radius:0;}
+.gun-attachment-slot>span,.gun-final-summary p,.gun-footer p,.gun-compatible-count {color:#95a7aa;}
+.gun-attachment-slot small {color:#919987;}
+.gun-validation[data-valid="true"] {background:#1e2f2d;border-color:#59736b;color:#a8c4b5;}
+.companion-banner {background:#151e21;border-color:#485456;border-radius:0;color:#a9b4b3;}
+.companion-banner[data-state="pending"] {border-color:#71694b;background:#282619;}
+.status-light,.validation-dot {background:#a5b2a1;box-shadow:none;}
+.statusbar {color:#737f82;border-color:#344248;}
+.statusbar #connection-status {color:#aeb6a6;}
+.setup-card {background:linear-gradient(120deg,#162126ee,#070e12f2);border-color:#525b5b;border-radius:0;box-shadow:0 20px 80px #0009;}
+.setup-card:before {background:#bab18b;height:2px;left:0;right:0;}
+.welcome-mark {filter:grayscale(1) sepia(.3);}
+h1 {font-family:'Bahnschrift Condensed','Arial Narrow',sans-serif;font-weight:500;letter-spacing:-.6px;text-transform:uppercase;}
+h1>span:not(.title-period),.title-period {color:#c4b99b;}
+.welcome-features span,.welcome-community,.compatibility,.step-label,.step-count,.examples-link,.welcome-card-heading p {color:#8b9da0;}
+.welcome-features span {border-color:#485a60;}
+.folder-emblem,.feature-icon {background:#1c2d33;border-color:#4e646b;color:#b8b39e;border-radius:0;}
+.validation,.installation-details,.directory-field,.card-footer,.welcome-actions {border-color:#3f5159;background:#0c171c;color:#8ea2a8;}
+.help-note,.intro-description,.welcome-community {color:#8a9da2;}
+.welcome-card-heading h2 {color:#d0d0bf;text-transform:uppercase;}
+.terrain {filter:grayscale(1);opacity:.18;}
+body[data-view="welcome"] main {background:radial-gradient(ellipse at 50% 10%,#2e48534d,transparent 60%),#080f13;}
+body[data-view="welcome"] main:before {filter:grayscale(1);opacity:.14;}
+body[data-view="welcome"] .setup-card {background:linear-gradient(120deg,#18272dea,#09141aee);border-radius:0;border-color:#52626a;}
+body[data-view="welcome"] .folder-emblem {border-radius:0;}
+body[data-view="welcome"] .intro .eyebrow,body[data-view="welcome"] .step-label {color:#b3aa8b;}
+body[data-view="welcome"] .card-description {color:#8c9fa5;}
+.connected-content {background:#0b171c;border-color:#455860;border-radius:0;}
+.connected-directory {background:#0a171d;border-color:#455860;border-radius:0;}
+.connected-directory>span,.connected-directory>div {color:#8fa6ac;}
+.connected-directory strong {color:#c7cbb9;}
+.toast {background:#19282e;border-color:#62716b;border-radius:0;color:#d0d7c6;}
+.editor-hint,.equipment-instructions,.equipment-preview-note,.equipment-inspector-note,.equipment-item-details,.equipment-toolbar>span {font-size:11px;}
+.editor-field label,.editor-section>label,.equipment-catalog-count,.equipment-feedback {font-size:11px;}
+.equipment-slot-item,.equipment-pool-panel p,.equipment-action,.native-action {font-size:10px;}
+@media(max-width:1100px){.native-workspace-nav {margin-left:25px;margin-right:25px;}.native-workspace-nav button {min-width:0;flex:1;font-size:11px;padding:11px 7px;}.npc-tab {padding:10px 12px;}}
+
+.generation-workspace .npc-editor-heading .faction-leader-label {display:block!important;font-size:12px;letter-spacing:.5px;margin-bottom:6px;color:#bab79d;}

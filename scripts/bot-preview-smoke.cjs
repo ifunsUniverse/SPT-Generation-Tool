@@ -1,0 +1,97 @@
+const { _electron: electron } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { createSettingsStore } = require('../electron/services/settings.cjs');
+async function run() {
+  const root = path.resolve('.test-output', 'real-bot-preview');
+  const store = createSettingsStore(root);
+  await store.save('E:\\SPT 4.1.X');
+  const env = { ...process.env, SPT_GEN_TEST_DATA: root }; delete env.ELECTRON_RUN_AS_NODE;
+  const app = await electron.launch({ args: ['.'], env, timeout: 30000 });
+  const errors = [];
+  try {
+    const page = await app.firstWindow(); page.on('pageerror', e => errors.push(e.message));
+    page.on('console', m => { if (m.type() === 'error') console.log('renderer:', m.text().slice(0, 300)); });
+    await page.waitForFunction(() => document.body.dataset.ready === 'true'); await page.locator('#open-workspace').click();if(await page.locator('#add-new-npc').isVisible())await page.locator('#add-new-npc').click();
+    await page.locator('.bot-source').waitFor();
+    await page.waitForFunction(() => document.querySelector('#bot-character-canvas')?.dataset.loaded === 'true' || document.querySelector('.bot-preview-message strong')?.textContent.includes('unavailable'), null, { timeout: 120000 });
+    assert.equal(await page.locator('#bot-character-canvas').getAttribute('data-loaded'), 'true', 'Scav base must render');
+    for (const category of ['Bosses', 'PMCs', 'Scavs', 'Rogues', 'Raiders', 'Guards', 'Cultists', 'Infected', 'Special']) {
+      const pill = page.locator(`.bot-type-pill[data-category="${category}"]`); await pill.click();
+      assert.equal(await pill.getAttribute('aria-pressed'), 'true');
+      const labels = await page.locator('.bot-source-label small').allTextContents();
+      assert.ok(labels.length > 0 && labels.every(label => label === category), `${category} pill should show only matching NPCs`);
+    }
+    await page.locator('.bot-type-pill[data-category="All types"]').click();
+    for (const size of [{ width: 1260, height: 840 }, { width: 1400, height: 800 }, { width: 960, height: 720 }]) {
+      await page.setViewportSize(size);
+      await page.evaluate(() => { window.scrollTo(0, 0); document.querySelector('#bot-source-list').scrollTop = 0; });
+      const preview = await page.locator('.bot-preview').boundingBox(), browser = await page.locator('.bot-browser').boundingBox();
+      assert.ok(preview.x + preview.width <= browser.x, 'Character preview belongs on the left');
+      assert.ok(await page.locator('#bot-source-list').evaluate(e => e.scrollHeight > e.clientHeight), 'The NPC list must scroll independently');
+      const listBox = await page.locator('#bot-source-list').boundingBox();
+      await page.mouse.move(listBox.x + listBox.width / 2, Math.min(listBox.y + listBox.height / 2, size.height - 30));
+      await page.mouse.wheel(0, 600);
+      await page.waitForFunction(() => document.querySelector('#bot-source-list').scrollTop > 0);
+      assert.equal(await page.evaluate(() => window.scrollY), 0, 'Browsing NPCs must not scroll the page');
+      const after = await page.locator('.bot-preview').boundingBox();
+      assert.equal(after.y, preview.y, 'Browsing NPCs must leave the preview stationary');
+      assert.equal(after.height, preview.height, 'The list cannot stretch the preview');
+      await page.mouse.wheel(0, 10000);
+      await page.waitForFunction(() => { const list = document.querySelector('#bot-source-list'); return list.scrollTop >= list.scrollHeight - list.clientHeight - 1; });
+      await page.mouse.wheel(0, 1000);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await page.evaluate(() => window.scrollY), 0, 'The end of the list must not pass scrolling to the page');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Source page must fit the window width');
+    }
+    await page.setViewportSize({ width: 1260, height: 840 });
+    await page.locator('.bot-type-pill[data-category="Bosses"]').click();
+    await page.locator('#bot-source-search').fill('Killa');
+    await page.locator('.bot-source-option[data-role="bosskilla"]').click();
+    await page.waitForFunction(() => document.querySelector('#bot-character-canvas')?.dataset.loaded === 'true' || document.querySelector('.bot-preview-message strong')?.textContent.includes('unavailable'), null, { timeout: 120000 });
+    await page.screenshot({ path: path.resolve('.test-output', 'botgen-character-preview.png'), fullPage: true });
+    assert.equal(await page.locator('#bot-character-canvas').getAttribute('data-loaded'), 'true');
+    assert.equal(await page.locator('#bot-selected-name').innerText(), 'Killa');
+    if (await page.locator('#bot-animation-toggle').isEnabled() && await page.locator('#bot-animation-toggle').innerText() === 'Pause') await page.locator('#bot-animation-toggle').click();
+    console.log('Layout:', await page.evaluate(() => ({ height: innerHeight, scroll: document.documentElement.scrollHeight, width: document.documentElement.scrollWidth, cloneBottom: document.querySelector('#clone-source-bot').getBoundingClientRect().bottom })));
+    await page.getByRole('button', { name: 'Rotate character right', exact: true }).click();
+    await page.getByRole('button', { name: 'Zoom in', exact: true }).click();
+    await page.getByRole('button', { name: 'Reset character view', exact: true }).click();
+    const initialImage = await page.locator('#bot-character-canvas').screenshot();
+    await page.getByRole('button', { name: 'Rotate character right', exact: true }).click();
+    const rotatedImage = await page.locator('#bot-character-canvas').screenshot();
+    assert.notDeepEqual(initialImage, rotatedImage, 'Camera rotation must change the actual rendered image');
+    await page.getByRole('button', { name: 'Reset character view', exact: true }).click();
+    const canvas = await page.locator('#bot-character-canvas canvas').elementHandle();
+    await page.locator('.bot-source-option[data-role="bosskillaagro"]').click();
+    await page.waitForFunction(() => document.querySelector('#bot-character-canvas')?.dataset.loaded === 'true');
+    await page.locator('.bot-source-option[data-role="bosskilla"]').click();
+    await page.waitForFunction(() => document.querySelector('#bot-character-canvas')?.dataset.loaded === 'true');
+    assert.equal(await page.locator('#bot-character-canvas').getAttribute('data-cache-source'), 'rendered', 'Returning to a recent NPC should reuse its prepared model');
+    assert.equal(await page.evaluate(element => element.isConnected, canvas), true, 'NPC selection should reuse the WebGL context');
+    const caching = await page.evaluate(() => window.spt.getPreviewStatus());
+    assert.equal(caching.batchSize, 5); assert.ok(caching.memoryModels <= 5);
+    if(await page.locator('#add-new-npc').isVisible())await page.locator('#add-new-npc').click();await page.locator('#clone-source-bot').click();
+    assert.equal(await page.locator('#edit-baseRole').inputValue(), 'bosskilla');
+    assert.equal(await page.locator('.npc-tab').count(),6);
+    assert.equal(await page.locator('#npc-tab-identity').getAttribute('aria-selected'),'true');
+    await page.waitForFunction(()=>document.querySelector('#bot-character-canvas')?.dataset.loaded==='true');
+    await page.locator('#edit-name').fill('Blackwood Enforcer');
+    await page.locator('#edit-faction').fill('Blackwood Logistics');
+    await page.screenshot({path:path.resolve('.test-output','npc-identity-preview.png'),fullPage:true});
+    await page.getByRole('button', { name: 'Source NPCs' }).click();
+    assert.equal(await page.locator('#bot-source-search').inputValue(), 'Killa');
+    assert.equal(await page.locator('.bot-type-pill[data-category="Bosses"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#bot-selected-name').innerText(), 'Killa');
+    await page.setViewportSize({ width: 960, height: 720 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Source page must fit minimum width');
+    await page.screenshot({ path: path.resolve('.test-output', 'botgen-character-minimum.png'), fullPage: true });
+    await page.locator('#bot-source-search').fill('no-such-NPC');
+    assert.equal(await page.locator('.bot-source-option').count(), 0);
+    assert.equal(await page.locator('.bot-no-results').isVisible(), true);
+    assert.deepEqual(errors, []);
+    console.log('PASS: left preview remains stationary while NPC list scrolls, including at its boundary; category pills, real models, camera controls, and cloning work at desktop and minimum sizes.');
+  } finally { await app.evaluate(({ app }) => app.exit(0)).catch(() => {}); await app.close().catch(() => {}); }
+}
+run().catch(e => { console.error(e); process.exitCode = 1; });

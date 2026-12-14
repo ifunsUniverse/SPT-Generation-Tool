@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Quest Tree — SPT Generation Tool</title>
+  <link rel="stylesheet" href="quest-tree.css">
+  <script src="quest-tree.js" defer></script>
+</head>
+<body>
+  <header class="tree-toolbar">
+    <div class="tree-brand">
+      <div class="tree-brand-copy"><span>TRADER GEN / STORY QUESTS</span><h1>Quest Tree</h1></div>
+      <div class="tree-owner"><span>ACTIVE TRADER</span><strong id="tree-trader-name">Trader</strong></div>
+    </div>
+    <div class="tree-tools">
+      <div class="tree-tools-group">
+        <button id="tree-add" type="button">+ Quest</button>
+        <button id="tree-add-chapter" type="button">+ Chapter group</button>
+      </div>
+      <div class="tree-tools-group">
+        <button id="tree-layout" type="button">Auto layout</button>
+        <button id="tree-validate" type="button">Validate</button>
+      </div>
+      <div class="tree-tools-group">
+        <button id="tree-undo" type="button" title="Undo graph layout">Undo</button>
+        <button id="tree-redo" type="button" title="Redo graph layout">Redo</button>
+      </div>
+      <div class="tree-filter">
+        <label class="tree-view-label"><span>View</span><select id="tree-view"><option value="current">Current trader</option><option value="all">All traders</option><option value="imported" hidden disabled>Migration drafts only</option></select></label>
+        <input id="tree-search" type="search" placeholder="Find a quest…" aria-label="Find a quest">
+      </div>
+    </div>
+  </header>
+  <main class="tree-main">
+    <section id="tree-canvas" class="tree-canvas" aria-label="Quest relationship graph">
+      <div class="tree-map-key"><i></i> ENTRY <i></i> FOLLOW-UP</div>
+      <div id="tree-world" class="tree-world"><div id="tree-groups"></div><svg id="tree-wires" aria-hidden="true"></svg><div id="tree-nodes"></div></div>
+      <div id="tree-empty" class="tree-empty" hidden><strong>No quests in this view</strong><span>Use + Quest to start a chain for this trader.</span></div>
+      <div class="tree-hint">Drag a quest to move it · Drag between ports to link · Scroll to zoom</div>
+      <div class="tree-dock" aria-label="Canvas zoom controls">
+        <button id="tree-zoom-out" type="button" aria-label="Zoom out">−</button>
+        <span id="tree-zoom">100%</span>
+        <button id="tree-zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="tree-fit" type="button">Fit view</button>
+      </div>
+    </section>
+    <aside class="tree-inspector" aria-label="Quest inspector">
+      <div class="tree-inspector-title"><span aria-hidden="true">◈</span><h2>QUEST INSPECTOR</h2><button id="tree-inspector-toggle" type="button" aria-controls="tree-inspector-content" aria-expanded="true">Hide details</button></div>
+      <div id="tree-inspector-content"><p>Select a quest to inspect its prerequisite.</p></div>
+    </aside>
+  </main>
+  <footer class="tree-status"><span id="tree-count">0 quests · 0 connections</span><span id="tree-message" role="status">Ready</span><span class="tree-footer-brand">BLACKWOOD STUDIO</span></footer>
+</body>
+</html>

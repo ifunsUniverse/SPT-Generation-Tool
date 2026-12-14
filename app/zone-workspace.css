@@ -1,0 +1,59 @@
+body[data-view="workspace"][data-workshop-shell="zones"] {
+  --workshop-art: linear-gradient(90deg, #0b120da0, #101810e0), url('assets/backdrops/raid.png');
+}
+body[data-view="workspace"] .generation-workspace[data-kind="zones"] { padding: 19px 26px 8px 20px; }
+body[data-view="workspace"] .generation-workspace[data-kind="zones"] > .workspace-heading,
+body[data-view="workspace"] .zone-workspace-panel > :is(.library, .library-divider) { display: none !important; }
+body[data-view="workspace"] .zone-workspace-panel { display: block !important; flex: 1; min-height: 0; }
+body[data-view="workspace"] .zone-workspace-panel > .generation-editor {
+  box-sizing: border-box; height: 100%; min-height: 0; overflow: auto; padding: 0; border: 0; background: transparent;
+}
+.zone-workspace {
+  box-sizing: border-box; min-height: 100%; padding: 18px 20px 24px; color: #eeedde;
+  border: 1px solid #6a795e; border-radius: 9px; background: #111a10c9; box-shadow: 0 8px 26px #0006;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+.zone-workspace-header, .zone-actions, .zone-filters, .zone-group-title { display: flex; align-items: center; gap: 10px; }
+.zone-workspace-header { align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
+.zone-kicker { margin: 0 0 6px; color: #d1b66f; font-size: 11px; font-weight: 700; letter-spacing: .05em; }
+.zone-workspace h2 { margin: 0; color: #f0efe3; font-size: clamp(24px, 2.6vw, 35px); line-height: 1.1; letter-spacing: -.02em; }
+.zone-description { margin: 7px 0 0; color: #bbc5b1; font-size: 13px; }
+.zone-filters { flex-wrap: wrap; padding: 12px; border: 1px solid #59664f; border-radius: 7px; background: #1a2619de; }
+.zone-filters input { flex: 1 1 210px; }
+.zone-filters :is(input,select) { width: auto; min-width: min(100%, 123px); }
+.zone-count { margin: 0 0 0 auto; padding: 0 3px; color: #d0cbb5; font-size: 12px; font-variant-numeric: tabular-nums; }
+.zone-list { display: grid; gap: 13px; margin-top: 14px; }
+.zone-group { min-width: 0; border: 1px solid #59664f; border-radius: 7px; background: #182218d9; }
+.zone-group-title { justify-content: space-between; padding: 10px 13px; background: #263426; border-radius: 6px 6px 0 0; }
+.zone-group-title h3, .zone-row h4 { margin: 0; overflow-wrap: anywhere; font-size: 14px; color: #ebefdf; }
+.zone-group-title span { font-size: 11px; color: #b8c4ad; white-space: nowrap; }
+.zone-row {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center;
+  gap: 10px; padding: 10px 13px; border-top: 1px solid #69795c43;
+}
+.zone-symbol { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #718863; border-radius: 6px; background: #223924; color: #c0d2ab; }
+.zone-symbol svg { width: 17px; height: 17px; }
+.zone-row-info p { margin: 3px 0 0; color: #bac4b3; font-size: 12px; overflow-wrap: anywhere; }
+.zone-row-info .zone-position { color: #a5b49b; font-size: 11px; font-variant-numeric: tabular-nums; }
+.zone-switch {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 7px; min-width: 105px; min-height: 30px;
+  padding: 5px 7px; border: 1px solid #65725e; border-radius: 5px; color: #c6cbbf; background: #232b22;
+  font: 600 11px 'Segoe UI', sans-serif; cursor: pointer;
+}
+.zone-switch[aria-checked="true"] { color: #e0eed1; border-color: #809774; background: #344a33; }
+.zone-switch:hover:not(:disabled) { border-color: #e0c884; }
+.zone-switch:focus-visible { outline: 2px solid #e0c884; outline-offset: 2px; }
+.zone-switch:disabled { opacity: .65; cursor: wait; }
+.zone-switch-track { position: relative; width: 25px; height: 14px; border-radius: 20px; background: #151c15; }
+.zone-switch-track::before { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: #8b9589; }
+.zone-switch[aria-checked="true"] .zone-switch-track::before { left: 13px; background: #bfd9aa; }
+.zone-feedback, .zone-empty { margin: 12px 0 0; padding: 11px 13px; border: 1px solid #59664f; border-radius: 7px; background: #212b1d; font-size: 13px; color: #d4dfca; }
+.zone-feedback.zone-error { border-color: #a67560; background: #34241f; color: #f0c1ad; }
+.zone-empty { margin: 0; padding: 16px; }
+.zone-empty h3 { margin: 0; color: #f0efe3; }
+.zone-empty p { margin: 5px 0 11px; }
+@media (max-width: 900px) {
+  body[data-view="workspace"] .generation-workspace[data-kind="zones"] { padding: 12px; }
+  .zone-workspace { padding: 13px; }
+}
+

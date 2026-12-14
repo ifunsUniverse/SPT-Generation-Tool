@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <AssemblyName>SPT.Generation</AssemblyName><Version>0.18.8</Version><GenerateDependencyFile>false</GenerateDependencyFile>
+    <SptRuntimePath Condition="'$(SptRuntimePath)' == ''">E:\SPT 4.1.X\SPT_Runtime</SptRuntimePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(SptForgeRelease)' == 'true'">
+    <Version>1.0.0-rc.2</Version>
+    <DefineConstants>$(DefineConstants);SPT_FORGE_RELEASE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../shared/BehaviorPolicy.cs" Link="BehaviorPolicy.cs" />
+    <Compile Include="../shared/NightVisionTiming.cs" Link="NightVisionTiming.cs" />
+    <Compile Include="../shared/RaidSupplyCrateType.cs" Link="RaidSupplyCrateType.cs" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <Reference Include="SPTarkov.Common"><HintPath>$(SptRuntimePath)\SPTarkov.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.DI"><HintPath>$(SptRuntimePath)\SPTarkov.DI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.Server.Core"><HintPath>$(SptRuntimePath)\SPTarkov.Server.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SPTarkov.Reflection"><HintPath>$(SptRuntimePath)\SPTarkov.Reflection.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="SemanticVersioning"><HintPath>$(SptRuntimePath)\SemanticVersioning.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(SptRuntimePath)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

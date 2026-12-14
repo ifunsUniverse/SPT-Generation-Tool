@@ -1,0 +1,77 @@
+.visual-weapon-workbench .weapon-build-preview{background:radial-gradient(ellipse at 56% 4%,#294454 0,transparent 58%),linear-gradient(148deg,#0d161a,#080c11 67%);border:1px solid #3c515b;color:#e6eef0;min-width:0;}
+.visual-weapon-workbench .weapon-preview-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;border-bottom:1px solid #3c515b;}
+.visual-weapon-workbench .weapon-preview-heading h3{margin:0;font-size:14px;letter-spacing:.06em;text-transform:uppercase;}
+.weapon-map-stage{position:relative;min-height:0;flex:1 1 0;isolation:isolate;}
+.weapon-map-stage .weapon-preview-canvas{position:absolute;inset:0;min-height:0;height:100%;width:100%;overflow:hidden;}
+.weapon-map-stage .weapon-preview-canvas canvas{width:100%;height:100%;display:block;}
+.weapon-map-filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:11px;}
+.weapon-map-filters[hidden]{display:none;}
+.weapon-map-filter{display:flex;align-items:center;gap:4px;color:#dbe7ea;white-space:nowrap;}
+.weapon-map-filter input{accent-color:#aff4d1;}
+.weapon-map-hint{font-size:10px;color:#abd2c9;}
+.weapon-map-lines,.weapon-map-cards{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+.weapon-map-lines path{fill:none;stroke:#91adbd;stroke-width:1;opacity:.65;}
+.weapon-map-lines path.vit{stroke:#99d5bd;}
+.weapon-map-lines circle{fill:#152731;stroke:#d6ede7;stroke-width:1.2;}
+.weapon-map-card{pointer-events:auto;position:absolute;transform:translateX(-50%);width:90px;height:54px;padding:4px 5px;overflow:hidden;text-align:left;color:#dbe7ea;background:#15242de8;border:1px solid #6f8999;cursor:pointer;}
+.weapon-map-card[hidden]{display:none;}
+.weapon-map-card strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;text-transform:uppercase;letter-spacing:.045em;}
+.weapon-map-card[data-required=true]{border-color:#83bda5;}
+.weapon-map-card[data-installed=false]{background:#111b23da;border-style:dashed;}
+.weapon-map-card:hover,.weapon-map-card:focus-visible,.weapon-map-card[data-active=true]{background:#28414c;border-color:#d1f2e5;outline:1px solid #d1f2e5;}
+.weapon-map-thumb{height:30px;display:grid;place-items:center;overflow:hidden;}
+.weapon-map-thumb img{width:100%;height:100%;object-fit:contain;min-height:0;}
+.weapon-map-thumb .raid-weapon-placeholder{font-size:9px;}
+.weapon-map-empty{font-size:9px;color:#acc1c7;}
+.gun-slot-fallback{margin:6px 0 10px;border:1px solid #43584a;}
+.gun-slot-fallback summary{padding:9px;cursor:pointer;color:#e1eadd;}
+.gun-slot-fallback>.gun-slot-list{padding:6px;}
+.raid-weapon-stage.visual-weapon-workbench{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(142px,28%);padding:9px 14px;gap:8px;}
+.raid-weapon-stage.visual-weapon-workbench[data-build-step="1"]{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);}
+.raid-weapon-stage.visual-weapon-workbench[data-choosing-part="true"],.raid-weapon-stage.visual-weapon-workbench[data-build-step="3"]{grid-template-rows:minmax(255px,1fr) minmax(165px,40%);}
+.raid-weapon-stage.visual-weapon-workbench .weapon-build-preview{min-height:0;height:100%;}
+.raid-weapon-stage.visual-weapon-workbench .weapon-preview-tools{padding:5px 10px;}
+.raid-weapon-stage.visual-weapon-workbench .weapon-preview-status{margin:1px 0 7px;}
+.raid-weapon-stage.visual-weapon-workbench .gun-content{padding:7px 10px;}
+.raid-weapon-stage.visual-weapon-workbench[data-build-step="2"]:not([data-choosing-part="true"]) .gun-base-banner{display:none;}
+.raid-weapon-stage.visual-weapon-workbench[data-build-step="2"] .gun-footer{display:none;}
+@media(max-width:640px){.weapon-map-card{width:74px}.weapon-map-filters{gap:6px}}
+@media(max-height:665px){.raid-weapon-stage.visual-weapon-workbench[data-choosing-part="true"],.raid-weapon-stage.visual-weapon-workbench[data-build-step="3"]{grid-template-rows:minmax(180px,1fr) minmax(148px,42%);}}
+
+.raid-weapon-page .raid-weapon-header { padding-block:13px; }
+.raid-weapon-stage.visual-weapon-workbench[data-build-step="2"]:not([data-choosing-part="true"]){grid-template-rows:minmax(0,1fr) minmax(140px,23%);}
+
+/* A quiet preview and an always-accessible, searchable parts browser. */
+.weapon-map-pin{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:19px;height:19px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #b0d4bc;background:#19312be8;color:#d9f6df;line-height:1;font-size:14px;cursor:pointer;z-index:2}
+.weapon-map-pin[hidden]{display:none}
+.weapon-map-pin[data-installed=true]{width:12px;height:12px;opacity:.78;background:#13232e;border-color:#a6c0ca;z-index:1}
+.weapon-map-pin:hover,.weapon-map-pin:focus-visible,.weapon-map-pin[data-active=true]{opacity:1;background:#38624f;outline:2px solid #d8f6df;outline-offset:2px;z-index:3}
+.weapon-map-label-toggle{padding:5px 8px;font-size:10px}
+.gun-parts-browser{display:grid;gap:8px;margin:0 0 12px;min-width:0}
+.gun-parts-browser .gun-section-heading{margin:0}
+.gun-slot-filters{display:flex;flex-wrap:wrap;gap:5px}
+.gun-slot-filters button{padding:6px 8px;font-size:11px}
+.gun-slot-filters button[aria-pressed=true]{border-color:#a9c8a3;background:#374c38;color:#f2f9ee}
+.gun-parts-browser input{width:100%;min-width:0}
+.gun-parts-browser .gun-slot-list{max-height:clamp(155px,31vh,380px);overflow:auto;padding:0 4px 1px 0;scrollbar-width:thin;overscroll-behavior:contain}
+.gun-parts-browser .gun-attachment-slot{margin-left:0;padding:7px 8px;min-height:39px;flex-shrink:0;text-align:left}
+.gun-parts-browser .gun-attachment-slot small,.gun-parts-browser .gun-attachment-slot>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gun-parts-browser .gun-attachment-slot:disabled{cursor:default;opacity:.62}
+.visual-weapon-workbench[data-choosing-part=true] .gun-item-list{grid-template-columns:repeat(auto-fill,minmax(106px,1fr))}
+@media(min-width:1000px){
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"]{grid-template-columns:minmax(0,1fr) minmax(330px,26%)}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] > .weapon-build-preview{grid-column:1;grid-row:2;height:clamp(460px,68vh,820px)}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] > .equipment-browser{grid-column:2;grid-row:2;height:clamp(460px,68vh,820px);min-height:0}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] .gun-builder,
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] .gun-content{flex:1 1 0;min-height:0}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] .gun-content{max-height:none}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] .gun-footer{display:none}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] > .npc-live-panel{grid-column:1/-1;grid-row:3}
+ .equipment-workspace .equipment-layout.visual-weapon-workbench[data-build-step="2"] > .equipment-browser-tabs{grid-column:1/-1;grid-row:1}
+ .raid-weapon-stage.visual-weapon-workbench[data-build-step="2"],
+ .raid-weapon-stage.visual-weapon-workbench[data-build-step="2"]:not([data-choosing-part="true"]){grid-template-columns:minmax(0,1fr) minmax(330px,27%);grid-template-rows:minmax(0,1fr)}
+}
+@media(max-width:999px){
+ .raid-weapon-stage.visual-weapon-workbench[data-build-step="2"],
+ .raid-weapon-stage.visual-weapon-workbench[data-build-step="2"]:not([data-choosing-part="true"]){grid-template-rows:minmax(235px,1fr) minmax(175px,43%)}
+}

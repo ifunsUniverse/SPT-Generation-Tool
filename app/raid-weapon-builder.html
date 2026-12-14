@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <title>Weapon Spawn - SPT Generation Tool</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="equipment-editor.css">
+  <link rel="stylesheet" href="raid-weapon-builder.css">
+  <link rel="stylesheet" href="weapon-build-map.css">
+  <script src="character-viewer.js" defer></script>
+  <script src="weapon-build-preview.js" defer></script>
+  <script src="weapon-rules.js" defer></script>
+  <script src="gun-builder.js" defer></script>
+  <script src="raid-weapon-builder.js" defer></script>
+</head>
+<body class="raid-weapon-page">
+  <header class="raid-weapon-header">
+    <div>
+      <p>RAID EDITOR / ADD SPAWN</p>
+      <h1 id="raid-weapon-title">Weapon Spawn</h1>
+      <p class="raid-weapon-caption">Choose a base, customize the attachments, and place the finished build.</p>
+    </div>
+    <button type="button" class="secondary-button" id="raid-weapon-cancel">Cancel</button>
+  </header>
+  <main class="raid-weapon-stage visual-weapon-workbench" aria-labelledby="raid-weapon-title">
+    <section class="weapon-build-preview" id="raid-weapon-preview" aria-label="Assembled weapon preview"></section>
+    <section class="gun-builder" id="raid-weapon-build" aria-label="Weapon configuration"></section>
+  </main>
+  <footer class="raid-weapon-footer">
+    <span>SPT GENERATION TOOL</span><span>Changes stay in the editor until you save the pack.</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+(() => {
+ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
+ window.mountBehaviorEditor=({parent,draft,changed,status})=>{
+  const defaults={enabled:false,friendlyChance:100,guardEnabled:true,warningDistance:10,attackDistance:5,forgivenessEnabled:true,forgivenessSeconds:60,aimWarning:true,voiceWarning:true,offerMeds:false,aiRelationships:'inherit'};
+  const b={...defaults,...draft.behavior};
+  const commit=()=>{draft.behavior={...b};render();changed();};
+  parent.append(el('h3','','Player relationship'),el('p','editor-hint','Friendly NPCs tolerate you at any distance. Friendly fire is tracked across their native guard group, including its leader.'));
+  const toggle=(target,key,label,help)=>{const row=el('label','behavior-check'),input=el('input');input.type='checkbox';input.id='behavior-'+key;input.checked=b[key];input.addEventListener('change',()=>{b[key]=input.checked;commit();});const text=el('span');text.append(el('strong','',label));if(help)text.append(el('small','',help));row.append(input,text);target.append(row);return input;};
+  toggle(parent,'enabled','Use custom behavior','Off keeps the base NPC’s normal behavior.');
+  const settings=el('div','behavior-settings');parent.append(settings);
+  const client=el('p','editor-hint',status.clientInstalled?'Client companion installed. Restart the game after a companion update.':'These rules need the behavior client companion. Use Install / Update companions before saving an enabled preset.');settings.append(client);
+  const number=(target,key,label,min,max,step=1,help='')=>{const row=el('div','editor-field'),title=el('label','',label),input=el('input','workspace-input');input.type='number';input.id='behavior-'+key;input.min=min;input.max=max;input.step=step;input.value=b[key];title.htmlFor=input.id;input.addEventListener('input',()=>{b[key]=input.value===''?NaN:Number(input.value);commit();});row.append(title,input);if(help)row.append(el('p','editor-hint',help));target.append(row);return input;};
+  const chance=number(settings,'friendlyChance','Chance of being friendly to you (%)',0,100,1,'Rolled once per spawned custom NPC. A successful roll stays friendly regardless of your distance.');
+  const slider=el('input','behavior-chance-slider');slider.id='behavior-friendlyChance-slider';slider.type='range';slider.min=0;slider.max=100;slider.value=b.friendlyChance;slider.setAttribute('aria-label','Friendly chance');slider.addEventListener('input',()=>{b.friendlyChance=Number(slider.value);chance.value=slider.value;commit();});chance.addEventListener('input',()=>slider.value=chance.value);settings.append(slider);
+  const aid=el('section','behavior-section');aid.append(el('h3','','Friendly aid'));
+  toggle(aid,'offerMeds','Offer meds to the player','Only when this NPC rolls friendly and carries a usable treatment for your injury. Default keys: F7 ask, F9 accept, F10 decline. Rebind in the client companion settings.');settings.append(aid);
+  const friendlyFire=el('section','behavior-section');friendlyFire.append(el('h3','','Friendly fire & forgiveness'),el('p','behavior-rule','First shot hitting a guard or leader → friendly-fire warning. Second shot hitting anyone in that group → the group turns hostile.'),el('p','editor-hint','One shot counts once, even if it produces several hits. Shots from other AI do not count as your incidents.'));
+  toggle(friendlyFire,'voiceWarning','Play voice warnings','Uses the NPC’s available friendly-fire and back-off lines.');
+  toggle(friendlyFire,'forgivenessEnabled','Allow forgiveness after you escape','The timer runs while no living group member can see you. Being seen or hitting the group again resets it.');
+  const timer=number(friendlyFire,'forgivenessSeconds','Time out of sight before forgiveness (seconds)',1,3600,1,'Once the timer finishes, friendliness returns and the group’s incident counter resets.');settings.append(friendlyFire);
+  const distances=el('section','behavior-section');distances.append(el('h3','','If the friendly roll fails'),el('p','editor-hint','These distances are measured from the NPC. They never override a successful friendly roll.'));
+  toggle(distances,'guardEnabled','Use guard distance zones','Off lets a non-friendly NPC engage you using normal combat perception.');
+  const distanceFields=el('div','field-grid');const warning=number(distanceFields,'warningDistance','Warn within (meters)',.1,200,.1),attack=number(distanceFields,'attackDistance','Attack below (meters)',0,199.9,.1);distances.append(distanceFields);
+  toggle(distances,'aimWarning','Aim during a proximity warning','The NPC warns while it has no other combat target.');
+  const bands=el('p','behavior-distance-summary');distances.append(bands);settings.append(distances);
+  const ai=el('section','behavior-section');ai.append(el('h3','','Relationships with other AI'));
+  const aiLabel=el('label','','Other AI groups'),select=el('select','workspace-input');select.id='behavior-aiRelationships';aiLabel.htmlFor=select.id;for(const [value,label]of [['inherit','Keep base NPC relationships'],['hostileOtherGroups','Hostile to AI outside its own group']]){const option=el('option','',label);option.value=value;select.append(option);}select.value=b.aiRelationships;select.addEventListener('change',()=>{b.aiRelationships=select.value;commit();});ai.append(aiLabel,select,el('p','editor-hint','Being friendly to you does not make the NPC friendly to other AI. Members of its own native group remain allies.'));settings.append(ai);
+  function render(){settings.hidden=!b.enabled;settings.querySelectorAll('input,select').forEach(i=>i.disabled=!b.enabled);timer.disabled=!b.enabled||!b.forgivenessEnabled;warning.disabled=attack.disabled=!b.enabled||!b.guardEnabled;warning.required=attack.required=b.enabled&&b.guardEnabled;chance.required=timer.required=b.enabled;attack.setCustomValidity(b.enabled&&b.guardEnabled&&!(b.attackDistance<b.warningDistance)?'Attack distance must be smaller than warning distance.':'');bands.textContent=b.guardEnabled?`Outside ${b.warningDistance} m: tolerated · ${b.attackDistance}–${b.warningDistance} m: warning · below ${b.attackDistance} m: hostile. Successful friendly rolls ignore these zones.`:'Non-friendly rolls use normal combat behavior.';}
+  render();
+ };
+})();

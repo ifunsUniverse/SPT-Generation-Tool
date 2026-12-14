@@ -4,7 +4,7 @@ Tested target: **SPT 4.1.6 on Windows x64**. A working SPT installation is requi
 
 ## Take the in-app tour
 
-Click **Guided tutorial** at the top of Generator. Use **Next** and **Back** or jump straight to a named step. The tour points at controls as they appear and can open the relevant workspace once you connect an SPT folder. **Exit** closes it; click **Guided tutorial** again to replay. The tour will not install, save or publish anything for you.
+Click **Guided tutorial** at the top of Generator. Use **Next** and **Back** or jump straight to a named step. The tour dims the rest of the window, highlights the current control, and puts instructions beside it and can open the relevant workspace once you connect an SPT folder. **Exit** closes it; click **Guided tutorial** again to replay. The tour will not install, save or publish anything for you.
 
 ![Guided tutorial panel over the real Generator launch gallery](v1-tutorial-images/00-guided-tutorial.png)
 
@@ -19,7 +19,7 @@ Click **Guided tutorial** at the top of Generator. Use **Next** and **Back** or 
 4. On the launch gallery, choose **Install companion**. Nothing extra needs to be downloaded. Use **Rescan** to verify the current files; the available action may be **Reinstall companion** or **Update companion** instead. BepInEx is required for the in-game companion.
 5. After installing, start the SPT server, then the game. After changing generated content, restart the server and reconnect the game. **Refresh status** checks what the server last loaded; a successful editor save is not the same as in-game verification.
 
-![Launch gallery with the Install companion and Rescan controls](v1-tutorial-images/02-companion.png)
+![Launch gallery showing that both Generator companions are installed](v1-tutorial-images/02-companion.png)
 
 ## 1. Item Workshop: create your first item
 
@@ -57,7 +57,7 @@ Click **Guided tutorial** at the top of Generator. Use **Next** and **Back** or 
 2. Start with a single supported loot placement. Keep it close to a familiar landmark so you can find and verify it in a test raid. Inspect the selected object's position and loot options before saving.
 3. Use **Save Pack** and check the publication result. A saved draft, unsupported placement, and published change are different states. Do not assume the raid uses the latest draft if a publication warning appeared.
 4. Restart or reload as the app instructs. Select the intended pack in the game's map-selection screen and find the placement in raid. Run a separate **Vanilla** raid as a baseline; the pack's changes should not appear there.
-5. Test map variants separately. The detailed [native container guide](RAID-CONTAINER-PUBLISH-FLOW.md) explains supported container sourcing, security and loot modes, plus known limitations.
+5. Test map variants separately. The full Raid Editor tutorial will be published separately.
 
 ![Raid Editor pack and map workspace](v1-tutorial-images/06-raid-editor.png)
 
